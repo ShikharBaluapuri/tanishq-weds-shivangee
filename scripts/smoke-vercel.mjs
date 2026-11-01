@@ -37,7 +37,7 @@ try {
     const login=request('/api/verify-pin','POST',{pin:process.env.HOST_DASHBOARD_PIN});requireStatus('Host authentication',login,200);
     const token=login.json?.token;if(!token)throw Error('Host session missing');
     const health=request('/api/test-sheets','POST',{},token);requireStatus('Authorized integration health',health,200);
-    if(health.json?.status!=='Connected')throw Error('Integration is not connected');
+    if(!health.json?.success)throw Error('Integration is not connected');
     requireStatus('Primary database dashboard',request('/api/admin-rsvps','GET',undefined,token),200);
     const worker=request('/api/sync-rsvps','POST',{},process.env.SYNC_WORKER_SECRET);requireStatus('Worker empty queue',worker,200);
     if(worker.json?.processedCount!==0)throw Error('Unexpected production queue record');
