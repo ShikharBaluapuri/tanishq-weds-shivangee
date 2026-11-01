@@ -473,7 +473,7 @@ export default function RsvpModal({ isOpen, onClose }) {
   const COMMUNITY_INVITE_URL = 'https://chat.whatsapp.com/K4VugYrTphGB19vCFFd86R';
 
   const getWhatsAppShareUrl = () => {
-    const data = submittedData || formData;
+    const data = { ...formData, ...(submittedData || {}), phone: submittedData?.phone || formData.phone };
     const recipient = getFamilyRecipient(data.side);
     return createWhatsAppLink(
       recipient,
@@ -591,17 +591,17 @@ export default function RsvpModal({ isOpen, onClose }) {
                 <label className="block font-cormorant uppercase text-xs tracking-[0.2em] text-[#343F35] font-semibold mb-2">
                   Affiliation / Guest Side
                 </label>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 gap-3">
                   {[
                     'Baluapuri Family',
-                    'Kushwah Family',
                     'Friends & Colleagues'
                   ].map((sideOption) => (
                     <button
                       key={sideOption}
                       type="button"
                       onClick={() => setFormData({ ...formData, side: sideOption })}
-                      className={`p-2.5 rounded-xl border text-xs font-sans text-center transition-all ${
+                      aria-pressed={formData.side === sideOption}
+                      className={`p-3 rounded-xl border text-xs font-sans text-center transition-all focus:outline-none focus:ring-2 focus:ring-[#41584C]/40 ${
                         formData.side === sideOption
                           ? 'border-[#41584C] bg-[#41584C] text-[#F5F0E5] font-medium shadow-sm'
                           : 'border-[#C3A56B]/30 bg-white/80 text-[#343F35] hover:border-[#41584C]/40'
@@ -1044,8 +1044,8 @@ export default function RsvpModal({ isOpen, onClose }) {
 
                 <div className="pt-3.5 flex items-center justify-between text-xs font-sans">
                   <div>
-                    <span className="text-[10px] text-[#657968] block">Host Contacts:</span>
-                    <span className="font-semibold text-[#343F35]">9425006278 • 8319433078</span>
+                    <span className="text-[10px] text-[#657968] block">Organizer &amp; Host:</span>
+                    <span className="font-semibold text-[#343F35]">+91 9167166675</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <QrCode className="w-6 h-6 text-[#343F35]/70" />

@@ -171,21 +171,35 @@ export default function ItinerarySection() {
           <BotanicalDivider className="w-full max-w-xs mx-auto my-5 text-[#C3A56B]" />
 
           {/* Day 1 & Day 2 Minimalist Switcher */}
-          <div className="inline-flex p-1 rounded-full bg-[#EAE2D3]/70 border border-[#C3A56B]/30 shadow-sm mt-3">
+          <div 
+            role="tablist"
+            aria-label="Wedding Itinerary Days"
+            className="inline-flex max-w-full p-1 rounded-full bg-[#EAE2D3]/70 border border-[#C3A56B]/30 shadow-sm mt-3"
+          >
             <button
+              type="button"
+              role="tab"
+              id="tab-day-1"
+              aria-selected={activeDay === 1}
+              aria-controls="itinerary-events-panel"
               onClick={() => setActiveDay(1)}
-              className={`px-6 sm:px-8 py-2 rounded-full font-cormorant uppercase text-xs tracking-[0.2em] font-medium transition-all ${
+              className={`px-4 sm:px-8 py-2 rounded-full font-cormorant uppercase text-[11px] sm:text-xs tracking-[0.14em] sm:tracking-[0.2em] font-semibold transition-all whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-[#41584C]/40 ${
                 activeDay === 1
                   ? 'bg-[#41584C] text-[#F5F0E5] shadow-sm'
                   : 'text-[#343F35] hover:text-[#41584C]'
               }`}
             >
-              Day 1 • 14th Feb (Sunday)
+              Day 1 • 14th Feb (Jashn)
             </button>
 
             <button
+              type="button"
+              role="tab"
+              id="tab-day-2"
+              aria-selected={activeDay === 2}
+              aria-controls="itinerary-events-panel"
               onClick={() => setActiveDay(2)}
-              className={`px-6 sm:px-8 py-2 rounded-full font-cormorant uppercase text-xs tracking-[0.2em] font-medium transition-all ${
+              className={`px-4 sm:px-8 py-2 rounded-full font-cormorant uppercase text-[11px] sm:text-xs tracking-[0.14em] sm:tracking-[0.2em] font-semibold transition-all whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-[#41584C]/40 ${
                 activeDay === 2
                   ? 'bg-[#41584C] text-[#F5F0E5] shadow-sm'
                   : 'text-[#343F35] hover:text-[#41584C]'
@@ -197,7 +211,7 @@ export default function ItinerarySection() {
         </motion.div>
 
         {/* Cohesive Botanical Event Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+        <div id="itinerary-events-panel" role="tabpanel" aria-labelledby={activeDay === 1 ? 'tab-day-1' : 'tab-day-2'} className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
           <AnimatePresence mode="popLayout">
             {filteredEvents.map((event, index) => {
               const Badge = event.BadgeIcon;

@@ -78,7 +78,7 @@ export default function AdminDashboardModal({ isOpen, onClose }) {
 
   // Configurable settings
   const [friendsRecipient, setFriendsRecipient] = useState(() => {
-    return localStorage.getItem('wedding_friends_recipient') || '+91 9425006278';
+    return localStorage.getItem('wedding_friends_recipient') || '+91 9167166675';
   });
   const [sheetsUrl, setSheetsUrl] = useState(() => {
     return localStorage.getItem('wedding_google_sheet_url') || import.meta.env.VITE_GOOGLE_SHEETS_URL || 'https://docs.google.com/spreadsheets/d/1AIrha5u8g9enc93FaoOTtyeTcsmzIkygLJaiObdYt-Y/edit';

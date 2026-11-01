@@ -2,6 +2,7 @@ export interface RsvpConfirmation {
   guest_name: string;
   attending: 'Joyfully Attending' | 'Regretfully Declining';
   guest_count: number;
+  phone?: string;
   events_attending?: string[];
   dietary_notes?: string;
   event_notes?: string;
@@ -10,13 +11,20 @@ export interface RsvpConfirmation {
   arrival_date?: string;
   arrival_time?: string;
   blessing_message?: string;
+  submission_date?: string;
+  submission_time?: string;
 }
 
-// Canonical Family Routing Numbers
+// Designated Wedding Organizer & Family Host Notification Number
+export const ORGANIZER_NOTIFICATION_NUMBER = '919167166675';
+
+// Canonical Routing Numbers
 export const FAMILY_RECIPIENTS = {
-  BALUAPURI: '919425006278', // Dr. Nidhi & Mr. Manish Baluapuri
-  KUSHWAH: '918319433078',   // Kushwah Family
-  DEFAULT_FRIENDS: '919425006278' // Configurable in host dashboard
+  BALUAPURI: '919167166675',       // Baluapuri Family -> Designated Organizer (+91 9167166675)
+  DEFAULT_FRIENDS: '919167166675', // Friends & Colleagues -> Designated Organizer (+91 9167166675)
+  ORGANIZER: '919167166675',       // Primary Organizer (+91 9167166675)
+  LEGACY_BALUAPURI: '919425006278',// Historical record reference only
+  LEGACY_KUSHWAH: '918319433078'   // Historical record reference only
 } as const;
 
 export function normalizePhone(phone: string): string {
@@ -30,35 +38,27 @@ export function normalizePhone(phone: string): string {
 }
 
 /**
- * Determine exact recipient phone based on selected family affiliation
- * - Baluapuri Family -> +91 9425006278
- * - Kushwah Family -> +91 8319433078
- * - Friends & Colleagues -> Configurable (default +91 9425006278)
+ * Determine exact recipient phone based on selected guest affiliation.
+ * Both Baluapuri Family and Friends & Colleagues route to the designated organizer: +91 9167166675
  */
 export function getFamilyRecipient(side?: string, customFriendsRecipient?: string): string {
-  const normalizedSide = (side || '').toLowerCase();
-  if (normalizedSide.includes('baluapuri')) {
-    return FAMILY_RECIPIENTS.BALUAPURI;
-  }
-  if (normalizedSide.includes('kushwah') || normalizedSide.includes('verma')) {
-    return FAMILY_RECIPIENTS.KUSHWAH;
-  }
-  if (customFriendsRecipient) {
+  if (customFriendsRecipient && (side || '').toLowerCase().includes('friend')) {
     try {
       return normalizePhone(customFriendsRecipient);
     } catch {
-      // fallback to default
+      // fallback to organizer number
     }
   }
-  return FAMILY_RECIPIENTS.DEFAULT_FRIENDS;
+  return ORGANIZER_NOTIFICATION_NUMBER;
 }
 
 /**
- * Formats the official WhatsApp notification for family hosts
- * Exactly matches the required luxury format from the Master Prompt
+ * Formats the official luxury WhatsApp notification for the wedding organizer
+ * Exactly matches the required specification from the Master Prompt
  */
 export function formatFamilyNotificationMessage(rsvp: {
   guest_name: string;
+  phone?: string;
   side?: string;
   attending: string;
   guest_count: number;
@@ -67,55 +67,86 @@ export function formatFamilyNotificationMessage(rsvp: {
   arrival_time?: string;
   blessing_message?: string;
   rsvp_id?: string;
+  submission_date?: string;
+  submission_time?: string;
+  created_at?: string;
 }): string {
   const isAttending = rsvp.attending === 'Joyfully Attending';
-  const attendanceText = isAttending ? 'Attending' : 'Declining';
+  const attendanceText = isAttending ? 'Joyfully Attending' : 'Regretfully Declining';
   const events = isAttending && rsvp.events_attending && rsvp.events_attending.length > 0
     ? rsvp.events_attending.join(', ')
     : (isAttending ? 'All Wedding Functions' : 'None');
-  
-  const arrival = isAttending && rsvp.arrival_date
-    ? `${rsvp.arrival_date}${rsvp.arrival_time ? ' at ' + rsvp.arrival_time : ''}`
-    : (isAttending ? '14–15 February 2027 (The Waterstone Resort)' : 'Not Attending');
-    
-  const blessing = rsvp.blessing_message && rsvp.blessing_message.trim()
-    ? `"${rsvp.blessing_message.trim()}"`
-    : 'None provided';
 
-  return [
-    '🌸 *Tanishq & Shivangee — Wedding RSVP*',
+  let submittedAt = '';
+  if (rsvp.submission_date && rsvp.submission_time) {
+    submittedAt = `${rsvp.submission_date}, ${rsvp.submission_time}`;
+  } else {
+    submittedAt = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'long', timeStyle: 'short' }) + ' IST';
+  }
+
+  const lines = [
+    '🌸 NEW WEDDING RSVP 🌸',
     '',
-    'A new wedding response has been received!',
+    'Tanishq & Shivangee | 14–15 February 2027',
     '',
-    `*Guest:* ${rsvp.guest_name.trim()}`,
-    `*Family:* ${rsvp.side || 'Friends & Colleagues'}`,
-    `*Attendance:* ${attendanceText}`,
-    `*Number of Guests:* ${rsvp.guest_count}`,
-    `*Functions:* ${events}`,
-    `*Arrival:* ${arrival}`,
-    `*Blessing:* ${blessing}`,
-    `*RSVP ID:* ${rsvp.rsvp_id || 'Pending'}`,
-    '',
-    'Please check the host dashboard for complete details.'
-  ].join('\n');
+    `Guest Name: ${rsvp.guest_name.trim()}`,
+    rsvp.phone ? `WhatsApp Number: ${rsvp.phone.trim()}` : null,
+    `Guest Category: ${rsvp.side || 'Baluapuri Family'}`,
+    `Attendance: ${attendanceText}`,
+    `Number of Guests: ${rsvp.guest_count ?? 0}`,
+    isAttending ? `Event Selection: ${events}` : null,
+    rsvp.rsvp_id ? `RSVP Reference: ${rsvp.rsvp_id}` : null,
+    `Submitted At: ${submittedAt}`
+  ];
+
+  if (rsvp.blessing_message && rsvp.blessing_message.trim()) {
+    lines.push(`Blessing: "${rsvp.blessing_message.trim()}"`);
+  }
+
+  return lines.filter(Boolean).join('\n');
 }
 
 /**
- * Guest confirmation message for sharing with hosts
+ * Guest confirmation message for sharing with hosts via WhatsApp
  */
 export function formatRsvpConfirmation(data: RsvpConfirmation): string {
-  const attending = data.attending === 'Joyfully Attending';
-  return [
-    `Hello! Confirming RSVP for Tanishq & Shivangee's Wedding.`,
-    `*Guest:* ${data.guest_name.trim()}`,
-    `*Status:* ${attending ? `Joyfully Attending (${data.guest_count} guests)` : 'Regretfully Declining'}`,
-    attending && data.events_attending?.length ? `*Events:* ${data.events_attending.join('; ')}` : '',
-    attending && data.arrival_date ? `*Arrival:* ${data.arrival_date} ${data.arrival_time || ''}`.trim() : '',
-    data.blessing_message ? `*Blessing:* "${data.blessing_message.trim()}"` : '',
-    data.rsvp_id ? `*RSVP ID:* ${data.rsvp_id}` : '',
+  const isAttending = data.attending === 'Joyfully Attending';
+  const attendanceText = isAttending 
+    ? `Joyfully Attending (${data.guest_count} guest${data.guest_count === 1 ? '' : 's'})` 
+    : 'Regretfully Declining';
+  const events = isAttending && data.events_attending && data.events_attending.length > 0
+    ? data.events_attending.join(', ')
+    : (isAttending ? 'All Wedding Functions' : null);
+
+  let submittedAt = '';
+  if (data.submission_date && data.submission_time) {
+    submittedAt = `${data.submission_date}, ${data.submission_time}`;
+  } else {
+    submittedAt = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'long', timeStyle: 'short' }) + ' IST';
+  }
+
+  const lines = [
+    '🌸 NEW WEDDING RSVP 🌸',
     '',
-    'Looking forward to celebrating with the Baluapuri & Kushwah families! ✨'
-  ].filter(Boolean).join('\n');
+    'Tanishq & Shivangee | 14–15 February 2027',
+    '',
+    `Guest Name: ${data.guest_name.trim()}`,
+    data.phone ? `WhatsApp Number: ${data.phone.trim()}` : null,
+    `Guest Category: ${data.side || 'Baluapuri Family'}`,
+    `Attendance: ${attendanceText}`,
+    `Number of Guests: ${data.guest_count ?? 0}`,
+    events ? `Event Selection: ${events}` : null,
+    isAttending && data.arrival_date && data.arrival_date !== 'Not Attending'
+      ? `Arrival: ${data.arrival_date}${data.arrival_time ? ' at ' + data.arrival_time : ''}`
+      : null,
+    data.blessing_message && data.blessing_message.trim()
+      ? `Blessing: "${data.blessing_message.trim()}"`
+      : null,
+    data.rsvp_id ? `RSVP Reference: ${data.rsvp_id}` : null,
+    `Submitted At: ${submittedAt}`
+  ];
+
+  return lines.filter(Boolean).join('\n');
 }
 
 export function createWhatsAppLink(phone: string, message: string): string {
