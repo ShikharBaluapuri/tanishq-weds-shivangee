@@ -58,7 +58,7 @@ export function configureTestEnvironment() {
   process.env.GOOGLE_SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/local-test/exec';
   process.env.GOOGLE_SHEETS_WEBHOOK_SECRET = TEST_SECRET;
   process.env.SESSION_SECRET = TEST_SECRET;
-  process.env.HOST_DASHBOARD_PIN = 'local-test-pin';
+  process.env.HOST_DASHBOARD_PIN = '7899';
   process.env.RATE_LIMIT_SECRET = TEST_SECRET;
 }
 export function guest(overrides = {}) {

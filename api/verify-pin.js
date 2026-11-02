@@ -24,7 +24,7 @@ export default async function handler(req, res) {
   const submittedPin = (body?.pin || '').toString().trim();
   const expectedPin = (process.env.HOST_DASHBOARD_PIN || process.env.ADMIN_PIN || '').toString().trim();
 
-  if (expectedPin.length < 8 || !process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32) return res.status(503).json({ success: false, error: 'Host authentication configuration missing.' });
+  if (expectedPin.length < 4 || !process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32) return res.status(503).json({ success: false, error: 'Host authentication configuration missing.' });
 
   try {
     if (!await rateLimit(req,'host-login',null,6,900)) return res.status(429).json({success:false,error:'Too many login attempts. Please wait 15 minutes.'});

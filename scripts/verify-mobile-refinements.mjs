@@ -48,9 +48,18 @@ class CDPClient {
 }
 
 async function run() {
-  console.log('Starting preview server...');
-  const previewServer = await preview({ preview: { port: 5175, host: '127.0.0.1' }, logLevel: 'silent' });
-  const baseUrl = 'http://127.0.0.1:5175';
+  const targetUrl = process.argv[2];
+  let previewServer = null;
+  let baseUrl = '';
+
+  if (targetUrl) {
+    baseUrl = targetUrl;
+    console.log(`Auditing target URL directly: ${baseUrl}`);
+  } else {
+    console.log('Starting preview server...');
+    previewServer = await preview({ preview: { port: 5175, host: '127.0.0.1' }, logLevel: 'silent' });
+    baseUrl = 'http://127.0.0.1:5175';
+  }
 
   console.log('Launching headless Chrome with CDP...');
   const chromeProc = spawn(chromePath, [
@@ -271,7 +280,9 @@ async function run() {
 
   client.close();
   chromeProc.kill();
-  previewServer.httpServer.close();
+  if (previewServer) {
+    previewServer.httpServer.close();
+  }
   console.log('\n=== ALL VIEWPORT AUDITS & SCREENSHOTS COMPLETED SUCCESSFULLY WITH ZERO ERRORS! ===');
 }
 

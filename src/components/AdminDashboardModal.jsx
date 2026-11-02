@@ -412,20 +412,20 @@ export default function AdminDashboardModal({ isOpen, onClose }) {
                   setPinError(false);
                   setPinInput(e.target.value);
                 }}
-                placeholder="Host passphrase"
+                placeholder="Host PIN / Passphrase"
                 className="w-full text-center text-3xl tracking-[0.6em] py-3 rounded-2xl border border-[#C5A869]/40 focus:outline-none focus:ring-2 focus:ring-[#354F3B] font-mono bg-[#F4F6F3]/50"
                 autoFocus
               />
 
               {pinError && (
                 <p className="text-xs text-red-600 font-sans">
-                  Incorrect host passphrase. Please try again.
+                  Incorrect host PIN. Please try again.
                 </p>
               )}
 
               <button
                 type="submit"
-                disabled={isVerifying || pinInput.length < 8}
+                disabled={isVerifying || pinInput.length < 4}
                 className="w-full py-2.5 rounded-full bg-[#354F3B] text-[#E8E4D8] font-cormorant uppercase tracking-[0.2em] text-xs font-semibold hover:bg-[#2A3F2F] disabled:opacity-50 transition-all flex items-center justify-center gap-2"
               >
                 {isVerifying && <LoaderCircle className="w-3.5 h-3.5 animate-spin" />}

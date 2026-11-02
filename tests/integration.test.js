@@ -133,9 +133,9 @@ test('client prevents false success and retains ID across retry, including block
 });
 
 test('host login requires configured secret and returns usable authenticated session', async t => {
-  configureTestEnvironment(); t.mock.method(globalThis,'fetch',databaseAdapter(scriptAdapter())); const response = await call(verifyPin, {pin:'local-test-pin'});
+  configureTestEnvironment(); t.mock.method(globalThis,'fetch',databaseAdapter(scriptAdapter())); const response = await call(verifyPin, {pin:'7899'});
   assert.equal(response.statusCode, 200); assert.equal(verifySession({headers:{authorization:`Bearer ${response.body.token}`}}), true);
-  delete process.env.SESSION_SECRET; assert.equal((await call(verifyPin, {pin:'local-test-pin'})).statusCode,503);
+  delete process.env.SESSION_SECRET; assert.equal((await call(verifyPin, {pin:'7899'})).statusCode,503);
 });
 
 test('simultaneous identical client submits share one request; conflicting in-flight edits are blocked', async () => {
