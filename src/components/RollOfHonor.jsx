@@ -32,16 +32,18 @@ export default function RollOfHonor({ onOpenAdminModal }) {
           <span className="font-cormorant uppercase text-xs tracking-[0.3em] text-[#657968] font-semibold">
             With Love &amp; Respect
           </span>
-          <h3 className="font-cormorant text-4xl sm:text-5xl font-normal text-[#343F35] mt-2 tracking-tight">
+          <h3 className="font-cormorant text-[clamp(1.75rem,5.5vw,2.75rem)] sm:text-5xl font-normal text-[#343F35] mt-2 tracking-tight max-w-md mx-auto leading-[1.2] text-balance">
             Awaiting to Welcome You All
           </h3>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 mt-5">
-            <span className="font-cormorant font-medium text-2xl sm:text-3xl text-[#343F35]">
+          <div className="flex items-center justify-center flex-nowrap w-full max-w-lg mx-auto mt-4 sm:mt-5 px-2">
+            <span className="font-cormorant font-medium text-[clamp(1.05rem,4.2vw,1.875rem)] text-[#343F35] whitespace-nowrap">
               Baluapuri Family
             </span>
-            <span className="font-pinyon text-3xl text-[#C3A56B]">&amp;</span>
-            <span className="font-cormorant font-medium text-2xl sm:text-3xl text-[#343F35]">
+            <span className="font-pinyon text-[clamp(1.35rem,5vw,2.25rem)] text-[#C3A56B] mx-2 sm:mx-3.5 shrink-0 select-none">
+              &amp;
+            </span>
+            <span className="font-cormorant font-medium text-[clamp(1.05rem,4.2vw,1.875rem)] text-[#343F35] whitespace-nowrap">
               Kushwah Family
             </span>
           </div>

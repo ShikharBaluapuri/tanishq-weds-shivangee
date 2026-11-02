@@ -130,9 +130,9 @@ export default function WaxSealPreloader({ onOpenInvitation, initialOpen = false
             {/* Romantic Calligraphic Couple Names */}
             <h1
               style={{ fontFamily: "'Pinyon Script', 'Great Vibes', cursive" }}
-              className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.75rem] xl:text-[5.5rem] text-[#F5F0E5] font-normal leading-none drop-shadow-lg py-1 whitespace-nowrap tracking-wide"
+              className="text-[clamp(2.15rem,7.5vw,3.25rem)] sm:text-5xl md:text-6xl lg:text-[4.75rem] xl:text-[5.5rem] text-[#F5F0E5] font-normal leading-none drop-shadow-lg py-1 whitespace-nowrap tracking-wide inline-flex items-center justify-center"
             >
-              Tanishq <span className="font-cormorant italic text-2xl sm:text-3xl md:text-4xl lg:text-[3.5rem] text-[#C3A56B] mx-1.5 sm:mx-3 font-light">&amp;</span> Shivangee
+              Tanishq <span className="font-cormorant italic text-[clamp(1.65rem,5.5vw,2.5rem)] sm:text-3xl md:text-4xl lg:text-[3.5rem] text-[#C3A56B] mx-1.5 sm:mx-3 font-light">&amp;</span> Shivangee
             </h1>
           </motion.div>
 
@@ -281,45 +281,49 @@ export default function WaxSealPreloader({ onOpenInvitation, initialOpen = false
                 <line x1="100" y1="100" x2="50" y2="56" stroke="rgba(52,63,53,0.1)" strokeWidth="0.9" />
               </svg>
 
-              {/* LAYER 5: BESPOKE ANTIQUE GOLD WAX SEAL (Centered at flap tip; releases and dissolves on click) */}
-              <AnimatePresence>
-                {!sealReleased && (
-                  <motion.div 
-                    initial={{ scale: 1, opacity: 1, y: 0 }}
-                    exit={{ 
-                      scale: 1.15, 
-                      y: -12, 
-                      opacity: 0, 
-                      transition: { duration: 0.35, ease: 'easeOut' } 
-                    }}
-                    style={{ zIndex: 35 }}
-                    className="absolute top-[56%] left-1/2 -translate-x-1/2 -translate-y-1/2"
-                  >
-                    <motion.button
-                      onClick={handleSealClick}
-                      whileHover={{ scale: 1.06 }}
-                      whileTap={{ scale: 0.94 }}
-                      className="relative group cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#C3A56B]/60 rounded-full"
-                      aria-label="Click to Open Wedding Invitation Envelope"
+              {/* LAYER 5: BESPOKE ANTIQUE GOLD WAX SEAL (Centered precisely at flap tip; releases and dissolves on click) */}
+              <div
+                style={{ zIndex: 35 }}
+                className="absolute top-[56%] left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-auto flex items-center justify-center"
+              >
+                <AnimatePresence>
+                  {!sealReleased && (
+                    <motion.div 
+                      initial={{ scale: 1, opacity: 1, y: 0 }}
+                      exit={{ 
+                        scale: 1.15, 
+                        y: -12, 
+                        opacity: 0, 
+                        transition: { duration: 0.35, ease: 'easeOut' } 
+                      }}
+                      className="flex items-center justify-center"
                     >
-                      <div className="relative w-14 h-14 sm:w-16 sm:h-16 md:w-[4.6rem] md:h-[4.6rem] rounded-full flex items-center justify-center drop-shadow-[0_4px_14px_rgba(30,45,37,0.36)]">
-                        <img
-                          src="/wax_seal_custom.png"
-                          alt="Tanishq &amp; Shivangee Custom Antique Gold Wax Seal"
-                          className="w-full h-full object-contain filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.2)] transition-transform duration-300 group-hover:scale-105"
-                        />
+                      <motion.button
+                        onClick={handleSealClick}
+                        whileHover={{ scale: 1.06 }}
+                        whileTap={{ scale: 0.94 }}
+                        className="relative group cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#C3A56B]/60 rounded-full"
+                        aria-label="Click to Open Wedding Invitation Envelope"
+                      >
+                        <div className="relative w-14 h-14 sm:w-16 sm:h-16 md:w-[4.6rem] md:h-[4.6rem] rounded-full flex items-center justify-center drop-shadow-[0_4px_14px_rgba(30,45,37,0.36)]">
+                          <img
+                            src="/wax_seal_custom.png"
+                            alt="Tanishq &amp; Shivangee Custom Antique Gold Wax Seal"
+                            className="w-full h-full object-contain filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.2)] transition-transform duration-300 group-hover:scale-105"
+                          />
 
-                        {/* Subtle delicate pulsing aura ring */}
-                        <motion.div
-                          animate={{ scale: [1, 1.18, 1], opacity: [0.45, 0.08, 0.45] }}
-                          transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
-                          className="absolute inset-0 -m-1 rounded-full border border-[#C3A56B]/50 pointer-events-none"
-                        />
-                      </div>
-                    </motion.button>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                          {/* Subtle delicate pulsing aura ring */}
+                          <motion.div
+                            animate={{ scale: [1, 1.18, 1], opacity: [0.45, 0.08, 0.45] }}
+                            transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
+                            className="absolute inset-0 -m-1 rounded-full border border-[#C3A56B]/50 pointer-events-none"
+                          />
+                        </div>
+                      </motion.button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
 
             </div>
           </div>

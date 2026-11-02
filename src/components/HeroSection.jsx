@@ -1,7 +1,44 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Calendar, MapPin, Clock, ChevronDown, CheckCircle2 } from 'lucide-react';
 import { BotanicalDivider, BotanicalCornerSprig } from './BespokeIcons';
+
+function CountdownTile({ label, value, delay }) {
+  const formatted = String(value).padStart(2, '0');
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 12, scale: 0.94 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
+      className="flex flex-col items-center justify-center p-2.5 sm:p-3.5 rounded-2xl bg-[#EAE2D3]/80 border border-[#C3A56B]/35 shadow-sm relative overflow-hidden backdrop-blur-xs min-w-0"
+    >
+      {/* Top subtle gloss highlight */}
+      <div className="absolute top-0 inset-x-0 h-[1px] bg-white/40 pointer-events-none" />
+
+      {/* Number container with height clipping for vertical roll */}
+      <div className="h-8 sm:h-10 flex items-center justify-center relative overflow-hidden w-full">
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.span
+            key={formatted}
+            initial={{ y: '100%', opacity: 0, filter: 'blur(2px)' }}
+            animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
+            exit={{ y: '-100%', opacity: 0, filter: 'blur(2px)' }}
+            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+            className="text-2xl sm:text-3xl font-cormorant font-bold text-[#343F35] tabular-nums select-none tracking-tight block"
+            style={{ fontVariantNumeric: 'tabular-nums' }}
+          >
+            {formatted}
+          </motion.span>
+        </AnimatePresence>
+      </div>
+
+      <span className="text-[8.5px] sm:text-[9.5px] font-sans font-medium tracking-[0.16em] uppercase text-[#657968] mt-0.5 select-none">
+        {label}
+      </span>
+    </motion.div>
+  );
+}
 
 export default function HeroSection({ onOpenRsvp, onScrollToItinerary }) {
   // Live countdown to Monday, February 15, 2027 09:00:00 IST (The Wedding Day)
@@ -160,15 +197,15 @@ export default function HeroSection({ onOpenRsvp, onScrollToItinerary }) {
         </div>
 
         {/* Auspicious Date & Venue Pill Badge */}
-        <div className="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-4 px-6 py-2.5 rounded-full bg-[#EAE2D3]/60 border border-[#C3A56B]/35 text-[#343F35] shadow-sm my-5 text-xs sm:text-sm font-cormorant uppercase tracking-[0.18em]">
-          <div className="flex items-center gap-1.5 font-medium">
-            <Calendar className="w-3.5 h-3.5 text-[#C3A56B]" />
+        <div className="w-full max-w-lg mx-auto my-5 p-3 sm:px-6 sm:py-2.5 rounded-2xl sm:rounded-full bg-[#EAE2D3]/60 border border-[#C3A56B]/35 text-[#343F35] shadow-sm flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-xs sm:text-sm font-cormorant uppercase tracking-[0.16em] sm:tracking-[0.18em]">
+          <div className="flex items-center justify-center gap-2 font-medium whitespace-nowrap">
+            <Calendar className="w-3.5 h-3.5 text-[#C3A56B] shrink-0" />
             <span>14th – 15th February 2027</span>
           </div>
-          <span className="hidden sm:inline text-[#C3A56B]">•</span>
-          <div className="flex items-center gap-1.5 font-medium">
-            <MapPin className="w-3.5 h-3.5 text-[#41584C]" />
-            <span>The Waterstone Resort, Chhindwara</span>
+          <span className="hidden sm:inline text-[#C3A56B] select-none">•</span>
+          <div className="flex items-center justify-center gap-2 font-medium text-center">
+            <MapPin className="w-3.5 h-3.5 text-[#41584C] shrink-0" />
+            <span className="leading-tight">The Waterstone Resort, Chhindwara</span>
           </div>
         </div>
 
@@ -179,25 +216,11 @@ export default function HeroSection({ onOpenRsvp, onScrollToItinerary }) {
             <span>Counting Down to the Shubh Vivah</span>
           </div>
 
-          <div className="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-sm mx-auto">
-            {[
-              { label: 'Days', value: timeLeft.days },
-              { label: 'Hours', value: timeLeft.hours },
-              { label: 'Mins', value: timeLeft.minutes },
-              { label: 'Secs', value: timeLeft.seconds }
-            ].map((unit, idx) => (
-              <div
-                key={idx}
-                className="flex flex-col items-center justify-center p-3 rounded-2xl bg-[#EAE2D3]/80 border border-[#C3A56B]/30 shadow-sm"
-              >
-                <span className="text-2xl sm:text-3xl font-cormorant font-bold text-[#343F35]">
-                  {String(unit.value).padStart(2, '0')}
-                </span>
-                <span className="text-[9px] font-sans tracking-widest uppercase text-[#657968] mt-0.5">
-                  {unit.label}
-                </span>
-              </div>
-            ))}
+          <div className="grid grid-cols-4 gap-2 sm:gap-4 max-w-xs sm:max-w-sm mx-auto">
+            <CountdownTile label="Days" value={timeLeft.days} delay={0.4} />
+            <CountdownTile label="Hours" value={timeLeft.hours} delay={0.48} />
+            <CountdownTile label="Mins" value={timeLeft.minutes} delay={0.56} />
+            <CountdownTile label="Secs" value={timeLeft.seconds} delay={0.64} />
           </div>
         </div>
 
