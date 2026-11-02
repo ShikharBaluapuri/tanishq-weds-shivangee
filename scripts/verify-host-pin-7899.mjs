@@ -151,3 +151,4 @@ run().catch((e) => {
   console.error('Host PIN verification failed:', e);
   process.exit(1);
 });
+
