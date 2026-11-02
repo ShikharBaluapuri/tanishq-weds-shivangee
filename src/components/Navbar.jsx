@@ -53,12 +53,6 @@ export default function Navbar({ onOpenRsvp }) {
           {/* Desktop Links */}
           <div className="hidden md:flex items-center gap-6 text-xs font-cormorant uppercase tracking-[0.2em] font-medium text-[#343F35]">
             <button 
-              onClick={() => scrollTo('divine-union')}
-              className="hover:text-[#41584C] transition-colors"
-            >
-              Divine Union
-            </button>
-            <button 
               onClick={() => scrollTo('itinerary')}
               className="hover:text-[#41584C] transition-colors"
             >

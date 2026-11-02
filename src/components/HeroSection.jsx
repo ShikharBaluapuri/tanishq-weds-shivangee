@@ -25,7 +25,7 @@ function CountdownTile({ label, value, delay }) {
             animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
             exit={{ y: '-100%', opacity: 0, filter: 'blur(2px)' }}
             transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-            className="text-2xl sm:text-3xl font-cormorant font-bold text-[#343F35] tabular-nums select-none tracking-tight block"
+            className="text-2xl sm:text-3xl font-bold font-times text-[#343F35] tabular-nums select-none tracking-tight block"
             style={{ fontVariantNumeric: 'tabular-nums' }}
           >
             {formatted}

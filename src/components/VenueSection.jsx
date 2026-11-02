@@ -80,10 +80,10 @@ export default function VenueSection() {
             Location &amp; Concierge
           </span>
           <h3 className="font-cormorant text-4xl sm:text-5xl font-normal text-[#343F35] mt-2 tracking-tight">
-            The Wedding Destinations
+            The Wedding Destination
           </h3>
           <p className="font-cormorant italic text-[#657968] text-base max-w-md mx-auto mt-2">
-            The Waterstone Resort • Hotel The Karan • Chhindwara, Madhya Pradesh
+            The Waterstone Resort • Chhindwara, Madhya Pradesh
           </p>
           <BotanicalDivider className="w-full max-w-xs mx-auto my-5 text-[#C3A56B]" />
         </motion.div>

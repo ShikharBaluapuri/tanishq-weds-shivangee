@@ -57,13 +57,15 @@ export default {
         }
       },
       fontFamily: {
-        script: ['"Pinyon Script"', '"Great Vibes"', 'cursive'],
-        pinyon: ['"Pinyon Script"', 'cursive'],
-        greatvibes: ['"Great Vibes"', 'cursive'],
-        cormorant: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        script: ['"TimesNewRomanDigits"', '"Pinyon Script"', '"Great Vibes"', 'cursive'],
+        pinyon: ['"TimesNewRomanDigits"', '"Pinyon Script"', 'cursive'],
+        greatvibes: ['"TimesNewRomanDigits"', '"Great Vibes"', 'cursive'],
+        cormorant: ['"TimesNewRomanDigits"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+        serif: ['"TimesNewRomanDigits"', '"Cormorant Garamond"', 'Georgia', 'serif'],
         devanagari: ['"Tiro Devanagari Sanskrit"', 'serif'],
-        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+        sans: ['"TimesNewRomanDigits"', '"Plus Jakarta Sans"', 'sans-serif'],
+        mono: ['"TimesNewRomanDigits"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+        times: ['"Times New Roman"', 'Times', 'serif']
       },
       animation: {
         'spin-slow': 'spin 50s linear infinite',

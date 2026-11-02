@@ -103,9 +103,8 @@ export default function ItinerarySection() {
     {
       id: 'sham-e-sangeet',
       day: 1,
-      title: 'Sham - e - Sangeet (Valentine’s Night)',
+      title: 'Sham-e-Sangeet',
       hindiTagline: 'कभी तो किसी की दुल्हनीयां बनोगी... मुझसे शादी करोगी ??',
-      romanticQuote: '“Will you be my Valentine…” to “It’s the time to Disco”',
       subtitle: 'Ring Ceremony at 6:00 PM with Aashish Vachan, followed by Cocktails, Music & Dinner.',
       time: '6:00 PM Onwards',
       venue: 'The Garden Estate',
@@ -264,26 +263,19 @@ export default function ItinerarySection() {
                       {event.title}
                     </h4>
 
-                    {/* Romantic Quote if any */}
-                    {event.romanticQuote && (
-                      <p className="font-cormorant italic text-sm text-[#657968] mb-2 leading-relaxed">
-                        {event.romanticQuote}
-                      </p>
-                    )}
-
                     {/* Poetic Subtitle */}
                     <p className="font-sans text-xs sm:text-sm text-[#343F35]/85 leading-relaxed mb-4">
                       {event.subtitle}
                     </p>
 
-                    {/* Venue & Attire Pills */}
+                    {/* Venue & Vibe Pills */}
                     <div className="flex flex-wrap items-center gap-2 text-xs font-sans text-[#657968] mb-4">
                       <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#EAE2D3]/60 border border-[#C3A56B]/20">
                         <MapPin className="w-3.5 h-3.5 text-[#41584C]" />
                         <span className="text-[#343F35] font-medium">{event.venue}</span>
                       </div>
                       <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#EAE2D3]/60 border border-[#C3A56B]/20">
-                        <span className="text-[#657968]">Attire:</span>
+                        <span className="text-[#657968]">Vibe:</span>
                         <span className="text-[#343F35] font-medium">{event.attire}</span>
                       </div>
                     </div>

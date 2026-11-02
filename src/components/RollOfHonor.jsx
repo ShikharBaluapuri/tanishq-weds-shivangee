@@ -44,7 +44,7 @@ export default function RollOfHonor({ onOpenAdminModal }) {
               &amp;
             </span>
             <span className="font-cormorant font-medium text-[clamp(1.05rem,4.2vw,1.875rem)] text-[#343F35] whitespace-nowrap">
-              Kushwah Family
+              Verma Family
             </span>
           </div>
 
