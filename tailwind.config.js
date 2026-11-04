@@ -57,7 +57,8 @@ export default {
         }
       },
       fontFamily: {
-        script: ['"TimesNewRomanDigits"', '"Alex Brush"', '"Great Vibes"', 'cursive'],
+        tangerine: ['"TimesNewRomanDigits"', '"Tangerine"', 'cursive'],
+        script: ['"TimesNewRomanDigits"', '"Tangerine"', '"Alex Brush"', 'cursive'],
         alexbrush: ['"TimesNewRomanDigits"', '"Alex Brush"', 'cursive'],
         pinyon: ['"TimesNewRomanDigits"', '"Pinyon Script"', 'cursive'],
         greatvibes: ['"TimesNewRomanDigits"', '"Great Vibes"', 'cursive'],

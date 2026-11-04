@@ -129,10 +129,10 @@ export default function WaxSealPreloader({ onOpenInvitation, initialOpen = false
 
             {/* Romantic Calligraphic Couple Names */}
             <h1
-              style={{ fontFamily: "'Alex Brush', 'Great Vibes', cursive" }}
-              className="text-[clamp(2.15rem,7.5vw,3.25rem)] sm:text-5xl md:text-6xl lg:text-[4.75rem] xl:text-[5.5rem] text-[#F5F0E5] font-normal leading-none drop-shadow-lg py-1 whitespace-nowrap tracking-wide inline-flex items-center justify-center"
+              style={{ fontFamily: "'Tangerine', cursive", fontWeight: 700 }}
+              className="text-[clamp(2.75rem,9.5vw,4.5rem)] sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.25rem] text-[#F5F0E5] font-bold leading-none drop-shadow-lg py-1 whitespace-nowrap tracking-wide inline-flex items-center justify-center"
             >
-              Tanishq <span className="font-cormorant italic text-[clamp(1.65rem,5.5vw,2.5rem)] sm:text-3xl md:text-4xl lg:text-[3.5rem] text-[#C3A56B] mx-1.5 sm:mx-3 font-light">&amp;</span> Shivangee
+              Tanishq <span className="font-cormorant italic text-[clamp(1.75rem,6vw,2.75rem)] sm:text-3xl md:text-4xl lg:text-[3.5rem] text-[#C3A56B] mx-1.5 sm:mx-3 font-light">&amp;</span> Shivangee
             </h1>
           </motion.div>
 
@@ -241,8 +241,8 @@ export default function WaxSealPreloader({ onOpenInvitation, initialOpen = false
                   />
                   
                   <span
-                    style={{ fontFamily: "'Alex Brush', cursive" }}
-                    className="text-2xl sm:text-3xl md:text-4xl text-[#343F35] block leading-tight"
+                    style={{ fontFamily: "'Tangerine', cursive", fontWeight: 700 }}
+                    className="text-3xl sm:text-4xl md:text-5xl text-[#343F35] block leading-tight font-bold"
                   >
                     Tanishq &amp; Shivangee
                   </span>

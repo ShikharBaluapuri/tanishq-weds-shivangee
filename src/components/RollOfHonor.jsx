@@ -12,7 +12,7 @@ export default function RollOfHonor({ onOpenAdminModal }) {
   ];
 
   return (
-    <footer className="relative pt-20 pb-24 sm:pb-16 px-4 sm:px-6 bg-[#F5F0E5] border-t border-[#C3A56B]/30 overflow-hidden bg-paper-texture">
+    <footer className="relative pt-20 pb-[calc(6.5rem+env(safe-area-inset-bottom,0px))] sm:pb-16 px-4 sm:px-6 bg-[#F5F0E5] border-t border-[#C3A56B]/30 overflow-hidden bg-paper-texture">
       <div className="max-w-5xl mx-auto">
         
         {/* Header with Monogram Crest & Luxury Scroll Reveal */}

@@ -146,7 +146,7 @@ export default function AudioPlayer({ autoStart = false }) {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-40 flex items-center gap-3">
+    <div className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom,0px))+4.25rem)] sm:bottom-6 right-3.5 sm:right-6 z-40 flex items-center gap-3">
       {/* Visualizer pill when playing */}
       {isPlaying && (
         <div className="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 rounded-full glass-alabaster shadow-botanical border border-[#C5A869]/40 backdrop-blur-md">
@@ -165,7 +165,7 @@ export default function AudioPlayer({ autoStart = false }) {
         onClick={toggleAudio}
         aria-label={isPlaying ? 'Mute Wedding Music' : 'Play Wedding Music'}
         title={isPlaying ? 'Mute Wedding Music' : 'Play Wedding Music'}
-        className={`relative group w-12 h-12 p-2.5 rounded-full flex items-center justify-center transition-all duration-300 shadow-xl border ${
+        className={`relative group w-11 h-11 sm:w-12 sm:h-12 p-2 sm:p-2.5 rounded-full flex items-center justify-center transition-all duration-300 shadow-xl border ${
           isPlaying 
             ? 'bg-gradient-to-tr from-[#1E2F23] via-[#354F3B] to-[#25392A] text-[#E8E4D8] border-[#C5A869] shadow-brass-glow scale-105' 
             : 'bg-white/95 text-[#1E2F23] border-[#C5A869]/40 hover:border-[#C5A869] hover:scale-105'
@@ -187,7 +187,7 @@ export default function AudioPlayer({ autoStart = false }) {
         )}
 
         {/* Hover Tooltip */}
-        <span className="absolute bottom-full mb-2 right-0 hidden group-hover:block whitespace-nowrap text-[11px] font-sans px-2.5 py-1 rounded bg-[#1E2F23] text-[#E8E4D8] shadow-lg border border-[#C5A869]/30">
+        <span className="absolute bottom-full mb-2 right-0 hidden sm:group-hover:block whitespace-nowrap text-[11px] font-sans px-2.5 py-1 rounded bg-[#1E2F23] text-[#E8E4D8] shadow-lg border border-[#C5A869]/30">
           {isPlaying ? 'Mute Music' : 'Play Wedding Music'}
         </span>
       </button>

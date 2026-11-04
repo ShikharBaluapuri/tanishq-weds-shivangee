@@ -10,7 +10,7 @@ export default function MobileNavigation({ onOpenRsvp }) {
   };
 
   return (
-    <div className="sm:hidden fixed bottom-0 inset-x-0 z-40 p-2.5 pointer-events-none">
+    <div className="sm:hidden fixed bottom-0 inset-x-0 z-40 p-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] pointer-events-none">
       <nav 
         aria-label="Mobile Navigation Dock"
         className="glass-ivory mx-auto max-w-sm rounded-full p-1.5 shadow-2xl border border-[#C3A56B]/40 flex items-center justify-around pointer-events-auto"

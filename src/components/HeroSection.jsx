@@ -157,8 +157,8 @@ export default function HeroSection({ onOpenRsvp, onScrollToItinerary }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-            style={{ fontFamily: "'Alex Brush', 'Great Vibes', cursive" }}
-            className="text-4xl sm:text-6xl md:text-7xl lg:text-[4.75rem] text-[#343F35] font-normal leading-tight py-1 drop-shadow-sm whitespace-nowrap tracking-wide inline-flex items-center justify-center"
+            style={{ fontFamily: "'Tangerine', cursive", fontWeight: 700 }}
+            className="text-5xl sm:text-7xl md:text-8xl lg:text-[6.25rem] text-[#343F35] font-bold leading-tight py-1 drop-shadow-sm whitespace-nowrap tracking-wide inline-flex items-center justify-center"
           >
             <motion.span
               initial={{ opacity: 0, y: 12 }}
@@ -171,7 +171,7 @@ export default function HeroSection({ onOpenRsvp, onScrollToItinerary }) {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.65, ease: [0.16, 1, 0.3, 1] }}
-              className="font-cormorant italic text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-[#C3A56B] mx-1 sm:mx-3 font-light"
+              className="font-cormorant italic text-2xl sm:text-4xl md:text-5xl lg:text-6xl text-[#C3A56B] mx-1 sm:mx-3 font-light"
             >
               &amp;
             </motion.span>
