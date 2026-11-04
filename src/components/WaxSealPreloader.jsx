@@ -124,12 +124,12 @@ export default function WaxSealPreloader({ onOpenInvitation, initialOpen = false
 
             {/* Editorial Eyebrow Subtitle */}
             <p className="font-cormorant uppercase text-[10px] sm:text-xs md:text-sm tracking-[0.35em] text-[#F5F0E5]/85 font-medium mb-0.5 sm:mb-1">
-              A Love Story Begins
+              Blessed Beginnings
             </p>
 
             {/* Romantic Calligraphic Couple Names */}
             <h1
-              style={{ fontFamily: "'Pinyon Script', 'Great Vibes', cursive" }}
+              style={{ fontFamily: "'Alex Brush', 'Great Vibes', cursive" }}
               className="text-[clamp(2.15rem,7.5vw,3.25rem)] sm:text-5xl md:text-6xl lg:text-[4.75rem] xl:text-[5.5rem] text-[#F5F0E5] font-normal leading-none drop-shadow-lg py-1 whitespace-nowrap tracking-wide inline-flex items-center justify-center"
             >
               Tanishq <span className="font-cormorant italic text-[clamp(1.65rem,5.5vw,2.5rem)] sm:text-3xl md:text-4xl lg:text-[3.5rem] text-[#C3A56B] mx-1.5 sm:mx-3 font-light">&amp;</span> Shivangee
@@ -241,7 +241,7 @@ export default function WaxSealPreloader({ onOpenInvitation, initialOpen = false
                   />
                   
                   <span
-                    style={{ fontFamily: "'Pinyon Script', cursive" }}
+                    style={{ fontFamily: "'Alex Brush', cursive" }}
                     className="text-2xl sm:text-3xl md:text-4xl text-[#343F35] block leading-tight"
                   >
                     Tanishq &amp; Shivangee

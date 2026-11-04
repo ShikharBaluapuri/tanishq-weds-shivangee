@@ -157,7 +157,7 @@ export default function HeroSection({ onOpenRsvp, onScrollToItinerary }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-            style={{ fontFamily: "'Pinyon Script', 'Great Vibes', cursive" }}
+            style={{ fontFamily: "'Alex Brush', 'Great Vibes', cursive" }}
             className="text-4xl sm:text-6xl md:text-7xl lg:text-[4.75rem] text-[#343F35] font-normal leading-tight py-1 drop-shadow-sm whitespace-nowrap tracking-wide inline-flex items-center justify-center"
           >
             <motion.span

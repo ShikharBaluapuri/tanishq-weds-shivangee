@@ -42,7 +42,7 @@ export default function Navbar({ onOpenRsvp }) {
             </div>
             <div>
               <span
-                style={{ fontFamily: "'Pinyon Script', 'Great Vibes', cursive" }}
+                style={{ fontFamily: "'Alex Brush', 'Great Vibes', cursive" }}
                 className="text-2xl text-[#343F35] block leading-none pt-1"
               >
                 Tanishq &amp; Shivangee

@@ -12,14 +12,22 @@ class WeddingAudioEngine {
     this.isPlaying = false;
     this.synth = null;
     this.listeners = new Set();
-    this.trackTitle = 'Din Shagna Da • Wedding Theme';
+    this.trackTitle = 'Tanishq & Shivangee • Wedding Theme';
     this.initAudio();
   }
 
   initAudio() {
     if (typeof window !== 'undefined') {
       try {
-        this.audio = new Audio('/wedding_song.mp3');
+        const audio = new Audio();
+        if (audio.canPlayType && audio.canPlayType('audio/mp4; codecs="mp4a.40.2"')) {
+          audio.src = '/wedding_song.m4a';
+        } else if (audio.canPlayType && audio.canPlayType('audio/mp4')) {
+          audio.src = '/wedding_song.mp4';
+        } else {
+          audio.src = '/wedding_song.m4a';
+        }
+        this.audio = audio;
         this.audio.loop = true;
         this.audio.volume = 0.5;
         this.audio.preload = 'auto';
@@ -147,7 +155,7 @@ export default function AudioPlayer({ autoStart = false }) {
           <span className="w-1 h-2.5 bg-[#C5A869] rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
           <span className="w-1 h-4.5 bg-[#354F3B] rounded-full animate-bounce" style={{ animationDelay: '450ms' }} />
           <span className="text-xs font-cormorant italic text-[#1E2F23] font-medium ml-1">
-            Din Shagna Da • Wedding Theme
+            Tanishq & Shivangee • Wedding Theme
           </span>
         </div>
       )}
@@ -156,7 +164,7 @@ export default function AudioPlayer({ autoStart = false }) {
       <button
         onClick={toggleAudio}
         aria-label={isPlaying ? 'Mute Wedding Music' : 'Play Wedding Music'}
-        title={isPlaying ? 'Mute Din Shagna Da' : 'Play Din Shagna Da'}
+        title={isPlaying ? 'Mute Wedding Music' : 'Play Wedding Music'}
         className={`relative group w-12 h-12 p-2.5 rounded-full flex items-center justify-center transition-all duration-300 shadow-xl border ${
           isPlaying 
             ? 'bg-gradient-to-tr from-[#1E2F23] via-[#354F3B] to-[#25392A] text-[#E8E4D8] border-[#C5A869] shadow-brass-glow scale-105' 
@@ -180,7 +188,7 @@ export default function AudioPlayer({ autoStart = false }) {
 
         {/* Hover Tooltip */}
         <span className="absolute bottom-full mb-2 right-0 hidden group-hover:block whitespace-nowrap text-[11px] font-sans px-2.5 py-1 rounded bg-[#1E2F23] text-[#E8E4D8] shadow-lg border border-[#C5A869]/30">
-          {isPlaying ? 'Mute Music' : 'Play "Din Shagna Da"'}
+          {isPlaying ? 'Mute Music' : 'Play Wedding Music'}
         </span>
       </button>
     </div>

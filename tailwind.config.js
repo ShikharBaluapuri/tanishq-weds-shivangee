@@ -57,7 +57,8 @@ export default {
         }
       },
       fontFamily: {
-        script: ['"TimesNewRomanDigits"', '"Pinyon Script"', '"Great Vibes"', 'cursive'],
+        script: ['"TimesNewRomanDigits"', '"Alex Brush"', '"Great Vibes"', 'cursive'],
+        alexbrush: ['"TimesNewRomanDigits"', '"Alex Brush"', 'cursive'],
         pinyon: ['"TimesNewRomanDigits"', '"Pinyon Script"', 'cursive'],
         greatvibes: ['"TimesNewRomanDigits"', '"Great Vibes"', 'cursive'],
         cormorant: ['"TimesNewRomanDigits"', '"Cormorant Garamond"', 'Georgia', 'serif'],
