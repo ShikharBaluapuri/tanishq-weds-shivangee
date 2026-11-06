@@ -92,7 +92,7 @@
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     font-variant-numeric: lining-nums;
@@ -205,3 +205,26 @@
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(195, 165, 107, 0.3);
 }
+
+/* Falling Pink Petals & Blossoms Drift Animation */
+@keyframes fallingPetalDrift {
+  0% {
+    transform: translate3d(0, -30px, 0);
+  }
+  100% {
+    transform: translate3d(0, 108vh, 0);
+  }
+}
+
+@keyframes fallingPetalSway {
+  0% {
+    transform: translate3d(-18px, 0, 0) rotate(-24deg) rotateY(0deg);
+  }
+  50% {
+    transform: translate3d(14px, 0, 0) rotate(18deg) rotateY(180deg);
+  }
+  100% {
+    transform: translate3d(-12px, 0, 0) rotate(-15deg) rotateY(360deg);
+  }
+}
+
