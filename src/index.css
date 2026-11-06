@@ -1,25 +1,62 @@
-@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Great+Vibes&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Great+Vibes&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Tangerine:wght@400;700&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap');
 
 /* ==========================================================================
-   CHANGE 7: TIMES NEW ROMAN FOR ALL VISIBLE NUMERALS (0–9)
+   CROSS-PLATFORM LINING NUMERALS (0–9) — IPHONE & ANDROID PARITY
    Unicode-range: U+0030-0039 isolates digits 0-9 so alphabetic characters
-   retain their existing typography (Cormorant, Plus Jakarta, Pinyon).
+   retain their existing typography (Cormorant, Plus Jakarta, Pinyon, Tangerine).
+   Uses local Times New Roman on iOS/macOS, and local/bundled Tinos (Google's
+   metrically identical equivalent) on Android, Linux, and Windows.
    ========================================================================== */
 @font-face {
   font-family: 'TimesNewRomanDigits';
-  src: local('Times New Roman'), local('TimesNewRoman'), local('Times'), local('Liberation Serif'), local('Nimbus Roman No9 L'), local('serif');
+  src: local('Times New Roman'), local('TimesNewRoman'), local('Tinos'), local('Liberation Serif'), url('/fonts/tinos-regular.woff2') format('woff2');
   unicode-range: U+0030-0039;
-  font-weight: 100 900;
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
   font-family: 'TimesNewRomanDigits';
-  src: local('Times New Roman Italic'), local('TimesNewRoman-Italic'), local('Times-Italic'), local('Times'), local('Liberation Serif'), local('serif');
+  src: local('Times New Roman Bold'), local('TimesNewRoman-Bold'), local('Times New Roman'), local('Tinos Bold'), local('Tinos-Bold'), url('/fonts/tinos-bold.woff2') format('woff2');
   unicode-range: U+0030-0039;
-  font-weight: 100 900;
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TimesNewRomanDigits';
+  src: local('Times New Roman Italic'), local('TimesNewRoman-Italic'), local('Times-Italic'), local('Tinos Italic'), local('Tinos-Italic'), url('/fonts/tinos-italic.woff2') format('woff2');
+  unicode-range: U+0030-0039;
+  font-weight: 400;
   font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TimesNewRomanDigits';
+  src: local('Times New Roman Bold Italic'), local('TimesNewRoman-BoldItalic'), local('Tinos Bold Italic'), local('Tinos-BoldItalic'), url('/fonts/tinos-bold-italic.woff2') format('woff2');
+  unicode-range: U+0030-0039;
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Standalone Tinos font-family definition for full font-times usage */
+@font-face {
+  font-family: 'Tinos';
+  src: local('Times New Roman'), local('TimesNewRoman'), local('Tinos'), url('/fonts/tinos-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Tinos';
+  src: local('Times New Roman Bold'), local('TimesNewRoman-Bold'), local('Tinos Bold'), local('Tinos-Bold'), url('/fonts/tinos-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
   font-display: swap;
 }
 
@@ -45,6 +82,10 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    font-variant-numeric: lining-nums;
+    font-feature-settings: 'lnum' 1;
     font-family: 'TimesNewRomanDigits', 'Plus Jakarta Sans', sans-serif;
     background-color: var(--antique-ivory);
     color: var(--dark-olive);
@@ -52,6 +93,10 @@
 
   body {
     overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    font-variant-numeric: lining-nums;
+    font-feature-settings: 'lnum' 1;
     font-family: 'TimesNewRomanDigits', 'Plus Jakarta Sans', sans-serif;
     background-color: var(--antique-ivory);
     color: var(--dark-olive);

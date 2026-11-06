@@ -173,6 +173,7 @@ export default function ItinerarySection() {
           <div 
             role="tablist"
             aria-label="Wedding Itinerary Days"
+            style={{ fontVariantNumeric: 'lining-nums', fontFeatureSettings: '"lnum" 1' }}
             className="w-full max-w-[360px] sm:max-w-xl mx-auto grid grid-cols-2 p-1.5 rounded-2xl sm:rounded-full bg-[#EAE2D3]/70 border border-[#C3A56B]/30 shadow-sm mt-3"
           >
             <button
@@ -182,6 +183,7 @@ export default function ItinerarySection() {
               aria-selected={activeDay === 1}
               aria-controls="itinerary-events-panel"
               onClick={() => setActiveDay(1)}
+              style={{ fontVariantNumeric: 'lining-nums', fontFeatureSettings: '"lnum" 1' }}
               className={`min-h-[48px] py-2 sm:py-2.5 px-2 sm:px-6 rounded-xl sm:rounded-full font-cormorant transition-all flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 focus:outline-none focus:ring-2 focus:ring-[#41584C]/40 ${
                 activeDay === 1
                   ? 'bg-[#41584C] text-[#F5F0E5] shadow-sm'
@@ -204,6 +206,7 @@ export default function ItinerarySection() {
               aria-selected={activeDay === 2}
               aria-controls="itinerary-events-panel"
               onClick={() => setActiveDay(2)}
+              style={{ fontVariantNumeric: 'lining-nums', fontFeatureSettings: '"lnum" 1' }}
               className={`min-h-[48px] py-2 sm:py-2.5 px-2 sm:px-6 rounded-xl sm:rounded-full font-cormorant transition-all flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 focus:outline-none focus:ring-2 focus:ring-[#41584C]/40 ${
                 activeDay === 2
                   ? 'bg-[#41584C] text-[#F5F0E5] shadow-sm'
@@ -243,7 +246,10 @@ export default function ItinerarySection() {
                   <div>
                     {/* Header: Time & Botanical Emblem */}
                     <div className="flex items-center justify-between mb-4">
-                      <span className="font-cormorant uppercase text-xs tracking-[0.2em] text-[#657968] font-semibold px-3.5 py-1 rounded-full bg-[#EAE2D3]/60 border border-[#C3A56B]/25">
+                      <span 
+                        style={{ fontVariantNumeric: 'tabular-nums lining-nums', fontFeatureSettings: '"tnum" 1, "lnum" 1' }}
+                        className="font-cormorant uppercase text-xs tracking-[0.2em] text-[#657968] font-semibold px-3.5 py-1 rounded-full bg-[#EAE2D3]/60 border border-[#C3A56B]/25"
+                      >
                         {event.time}
                       </span>
                       <div className="w-8 h-8 rounded-full bg-[#EAE2D3]/60 border border-[#C3A56B]/30 flex items-center justify-center text-[#C3A56B]">

@@ -17,7 +17,7 @@ function CountdownTile({ label, value, delay }) {
       <div className="absolute top-0 inset-x-0 h-[1px] bg-white/40 pointer-events-none" />
 
       {/* Number container with height clipping for vertical roll */}
-      <div className="h-8 sm:h-10 flex items-center justify-center relative overflow-hidden w-full">
+      <div className="h-9 sm:h-11 flex items-center justify-center relative overflow-hidden w-full">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
             key={formatted}
@@ -25,8 +25,8 @@ function CountdownTile({ label, value, delay }) {
             animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
             exit={{ y: '-100%', opacity: 0, filter: 'blur(2px)' }}
             transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-            className="text-2xl sm:text-3xl font-bold font-times text-[#343F35] tabular-nums select-none tracking-tight block"
-            style={{ fontVariantNumeric: 'tabular-nums' }}
+            className="text-2xl sm:text-3xl font-bold font-times text-[#343F35] tabular-nums select-none tracking-tight leading-none inline-flex items-center justify-center py-0.5"
+            style={{ fontVariantNumeric: 'tabular-nums lining-nums', fontFeatureSettings: '"tnum" 1, "lnum" 1' }}
           >
             {formatted}
           </motion.span>

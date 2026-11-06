@@ -67,7 +67,7 @@ export default {
         devanagari: ['"Tiro Devanagari Sanskrit"', 'serif'],
         sans: ['"TimesNewRomanDigits"', '"Plus Jakarta Sans"', 'sans-serif'],
         mono: ['"TimesNewRomanDigits"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
-        times: ['"Times New Roman"', 'Times', 'serif']
+        times: ['"TimesNewRomanDigits"', '"Times New Roman"', '"Tinos"', 'Times', 'Georgia', 'serif']
       },
       animation: {
         'spin-slow': 'spin 50s linear infinite',
