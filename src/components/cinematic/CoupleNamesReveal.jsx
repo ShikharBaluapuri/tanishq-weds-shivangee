@@ -1,6 +1,5 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { BotanicalDivider } from '../BespokeIcons';
 
 /**
  * Signature Centered Couple Names in Tangerine Calligraphy
@@ -12,7 +11,7 @@ import { BotanicalDivider } from '../BespokeIcons';
  *     Tanishq Baluapuri
  *            &
  *     Shivangee Kushwah
- * - Delicate BotanicalDivider above names matching the physical wedding card
+ * - Delicate 4-point star/diamond ornament above names matching the physical wedding card
  * - Scroll-driven fade-in (starts subtle/hidden, fades gracefully into 100% opacity as user scrolls)
  * - True font dimensions preserved (zero scaleY, zero stretching, zero morphing)
  */
@@ -36,8 +35,14 @@ export default function CoupleNamesReveal({
         }}
       />
 
-      {/* 1. Delicate Antique Gold Botanical Divider */}
-      <BotanicalDivider className="w-36 sm:w-52 mx-auto mb-1.5 text-[#C3A56B]" />
+      {/* 1. Delicate Antique Gold Star/Diamond Ornament */}
+      <div className="flex items-center justify-center gap-2.5 mb-2 select-none">
+        <div className="w-8 sm:w-14 h-[0.75px] bg-gradient-to-r from-transparent via-[#C3A56B]/60 to-[#C3A56B]" />
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="text-[#C3A56B] shrink-0">
+          <path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z" fill="currentColor" />
+        </svg>
+        <div className="w-8 sm:w-14 h-[0.75px] bg-gradient-to-l from-transparent via-[#C3A56B]/60 to-[#C3A56B]" />
+      </div>
 
       {/* 2. Master Centerpiece: Centered Calligraphic Full Names */}
       <h1
@@ -46,12 +51,12 @@ export default function CoupleNamesReveal({
           fontWeight: 700,
           textRendering: 'optimizeLegibility'
         }}
-        className="text-[clamp(2.4rem,7.2vw,5.5rem)] leading-[1.02] py-1 text-[#343F35] font-bold drop-shadow-[0_2px_14px_rgba(44,62,52,0.12)] flex flex-col items-center justify-center tracking-normal text-center select-none"
+        className="text-[clamp(2.15rem,6.4vw,4.8rem)] leading-[1.06] py-1 text-[#343F35] font-bold drop-shadow-[0_2px_14px_rgba(44,62,52,0.14)] flex flex-col items-center justify-center tracking-normal text-center select-none"
       >
         <span className="text-[#343F35] whitespace-nowrap">Tanishq Baluapuri</span>
         <span
           style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
-          className="italic font-light text-[0.46em] text-[#C3A56B] my-[-0.12em] inline-block select-none"
+          className="italic font-light text-[0.44em] text-[#C3A56B] my-[-0.08em] inline-block select-none"
         >
           &amp;
         </span>

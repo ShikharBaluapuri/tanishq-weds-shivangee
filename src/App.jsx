@@ -80,14 +80,21 @@ export default function App() {
 
   if (isCinematicMode) {
     return (
-      <CinematicInvitation
-        onSwitchToClassic={() => {
-          setIsCinematicMode(false);
-          if (typeof window !== 'undefined' && window.history) {
-            window.history.pushState({}, '', window.location.pathname);
-          }
-        }}
-      />
+      <>
+        <CinematicInvitation
+          onOpenRsvp={() => setIsRsvpOpen(true)}
+          onSwitchToClassic={() => {
+            setIsCinematicMode(false);
+            if (typeof window !== 'undefined' && window.history) {
+              window.history.pushState({}, '', window.location.pathname);
+            }
+          }}
+        />
+        <RsvpModal
+          isOpen={isRsvpOpen}
+          onClose={() => setIsRsvpOpen(false)}
+        />
+      </>
     );
   }
 

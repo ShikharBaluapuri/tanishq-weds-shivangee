@@ -127,10 +127,10 @@ export default function Segment1Hero() {
           {/* Top spacing clearing top bar and lanterns */}
           <div className="w-full h-[15vh] sm:h-[18vh] shrink-0 pointer-events-none" />
 
-          {/* Compositional Clearing: Large Couple Names positioned in the open upper-center expanse */}
+          {/* Compositional Clearing: Large Couple Names positioned in the open expanse */}
           <motion.div
             style={{ display: namesDisplay }}
-            className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center pointer-events-none z-20"
+            className="w-full max-w-[280px] sm:max-w-4xl mx-auto flex flex-col items-center justify-center pointer-events-none z-20 transform -translate-x-3.5 sm:translate-x-0"
           >
             <CoupleNamesReveal
               y={namesY}

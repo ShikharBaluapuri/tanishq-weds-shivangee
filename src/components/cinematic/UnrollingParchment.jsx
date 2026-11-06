@@ -209,12 +209,16 @@ export default function UnrollingParchment({
               </p>
             </motion.div>
 
-            {/* SECTION D: Delicate Botanical Divider Matching Image 1 & 2 */}
+            {/* SECTION D: Delicate Gold Diamond Star Ornament Matching Reference Card */}
             <motion.div
               style={{ opacity: prefersReducedMotion ? 1 : opacityDivider }}
-              className="w-full max-w-xs mx-auto my-2 sm:my-2.5"
+              className="flex items-center justify-center gap-2.5 my-2 sm:my-2.5 select-none"
             >
-              <BotanicalDivider className="w-full text-[#C3A56B]" />
+              <div className="w-8 sm:w-14 h-[0.75px] bg-[#C3A56B]/50" />
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" className="text-[#C3A56B] shrink-0">
+                <path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z" fill="currentColor" />
+              </svg>
+              <div className="w-8 sm:w-14 h-[0.75px] bg-[#C3A56B]/50" />
             </motion.div>
 
             {/* SECTION E: Couple Names Centerpiece in Tangerine Calligraphy */}

@@ -45,7 +45,7 @@ export default function ArtworkCanvas({
         <img
           src={artworkSrc}
           alt="Tanishq and Shivangee Illustrated Royal Wedding Setting"
-          className="w-full h-full object-contain object-bottom sm:object-center pointer-events-none drop-shadow-[0_12px_40px_rgba(44,62,52,0.08)]"
+          className="w-full h-full object-contain object-center pointer-events-none drop-shadow-[0_12px_40px_rgba(44,62,52,0.08)] transform -translate-y-4 sm:translate-y-0 scale-[1.08] sm:scale-100"
           loading="eager"
           decoding="async"
         />
