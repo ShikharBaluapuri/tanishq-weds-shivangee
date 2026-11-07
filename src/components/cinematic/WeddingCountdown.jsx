@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Clock, CheckCircle2, BookOpen } from 'lucide-react';
 import { BotanicalDivider } from '../BespokeIcons';
+import { useWeddingCountdown } from '../../lib/countdown';
 
 /**
  * Single Countdown Digit Tile with Cross-Device Tabular Numerals
@@ -50,8 +51,8 @@ function CountdownCard({ label, value, delay = 0 }) {
 
 /**
  * Scene 3: Master Scroll-Controlled Wedding Countdown Section
- * Recreates the exact design language from the reference:
- * - Dynamic countdown to Sunday, 14 February 2027 09:00 AM IST (Asia/Kolkata)
+ * Uses the universal synchronized wedding countdown hook:
+ * - Dynamic countdown to Monday, 15 February 2027 09:00 AM IST (Asia/Kolkata)
  * - 4 Warm beige cards (DAYS, HOURS, MINS, SECS) with large Times New Roman tabular numbers
  * - Button 1: RSVP JOYFULLY (opens RSVP modal)
  * - Button 2: THE CELEBRATIONS (smoothly scrolls to the 3D Wedding Book)
@@ -64,37 +65,8 @@ export default function WeddingCountdown({
   y = 0,
   className = ''
 }) {
-  const TARGET_TIMESTAMP = new Date('2027-02-14T09:00:00+05:30').getTime();
-
-  const [timeLeft, setTimeLeft] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0
-  });
-
-  useEffect(() => {
-    const calculateTime = () => {
-      const now = Date.now();
-      const distance = TARGET_TIMESTAMP - now;
-
-      if (distance <= 0) {
-        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-        return;
-      }
-
-      setTimeLeft({
-        days: Math.floor(distance / (1000 * 60 * 60 * 24)),
-        hours: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-        minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
-        seconds: Math.floor((distance % (1000 * 60)) / 1000)
-      });
-    };
-
-    calculateTime();
-    const interval = setInterval(calculateTime, 1000);
-    return () => clearInterval(interval);
-  }, [TARGET_TIMESTAMP]);
+  // Live synchronized countdown sharing the exact same store as Classic View
+  const timeLeft = useWeddingCountdown();
 
   return (
     <motion.div

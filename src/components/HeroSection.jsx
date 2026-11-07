@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Calendar, MapPin, Clock, ChevronDown, CheckCircle2, Sparkles } from 'lucide-react';
 import { BotanicalDivider, BotanicalCornerSprig } from './BespokeIcons';
+import { useWeddingCountdown } from '../lib/countdown';
 
 function CountdownTile({ label, value, delay }) {
   const formatted = String(value).padStart(2, '0');
@@ -41,38 +42,8 @@ function CountdownTile({ label, value, delay }) {
 }
 
 export default function HeroSection({ onOpenRsvp, onScrollToItinerary, onEnterStoryMode }) {
-  // Live countdown to Monday, February 15, 2027 09:00:00 IST (The Wedding Day)
-  const TARGET_DATE = new Date('2027-02-15T09:00:00+05:30').getTime();
-
-  const [timeLeft, setTimeLeft] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0
-  });
-
-  useEffect(() => {
-    const updateCountdown = () => {
-      const now = new Date().getTime();
-      const distance = TARGET_DATE - now;
-
-      if (distance <= 0) {
-        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-        return;
-      }
-
-      setTimeLeft({
-        days: Math.floor(distance / (1000 * 60 * 60 * 24)),
-        hours: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-        minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
-        seconds: Math.floor((distance % (1000 * 60)) / 1000)
-      });
-    };
-
-    updateCountdown();
-    const interval = setInterval(updateCountdown, 1000);
-    return () => clearInterval(interval);
-  }, []);
+  // Live synchronized countdown to Monday, February 15, 2027 09:00:00 IST (The Wedding Day)
+  const timeLeft = useWeddingCountdown();
 
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center pt-28 pb-20 px-4 sm:px-6 bg-[#F5F0E5] overflow-hidden bg-paper-texture">
