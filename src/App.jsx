@@ -78,6 +78,13 @@ export default function App() {
     }
   };
 
+  const handleEnterStoryMode = () => {
+    setIsCinematicMode(true);
+    if (typeof window !== 'undefined' && window.history) {
+      window.history.pushState({}, '', '?mode=cinematic');
+    }
+  };
+
   if (isCinematicMode) {
     return (
       <>
@@ -123,7 +130,7 @@ export default function App() {
       <AudioPlayer autoStart={hasOpenedInvitation} />
 
       {/* 3. Floating Top Navigation Bar */}
-      <Navbar onOpenRsvp={() => setIsRsvpOpen(true)} />
+      <Navbar onOpenRsvp={() => setIsRsvpOpen(true)} onEnterStoryMode={handleEnterStoryMode} />
 
       {/* 4. Main Royal Wedding Sections */}
       <main>
@@ -131,6 +138,7 @@ export default function App() {
         <HeroSection 
           onOpenRsvp={() => setIsRsvpOpen(true)} 
           onScrollToItinerary={handleScrollToItinerary}
+          onEnterStoryMode={handleEnterStoryMode}
         />
 
         {/* Dynamic Theme-Shifting Itinerary */}
@@ -147,7 +155,10 @@ export default function App() {
       </main>
 
       {/* 5. Mobile-first sticky bottom navigation dock */}
-      <MobileNavigation onOpenRsvp={() => setIsRsvpOpen(true)} />
+      <MobileNavigation 
+        onOpenRsvp={() => setIsRsvpOpen(true)} 
+        onEnterStoryMode={handleEnterStoryMode} 
+      />
 
       {/* 6. Multi-Step RSVP & Boarding Pass Modal */}
       <RsvpModal 

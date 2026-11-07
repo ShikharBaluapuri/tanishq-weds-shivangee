@@ -130,7 +130,7 @@ class WeddingAudioEngine {
 // Global Singleton
 export const royalAudioEngine = new WeddingAudioEngine();
 
-export default function AudioPlayer({ autoStart = false }) {
+export default function AudioPlayer({ autoStart = false, mode = 'floating' }) {
   const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
@@ -144,6 +144,10 @@ export default function AudioPlayer({ autoStart = false }) {
   const toggleAudio = () => {
     royalAudioEngine.toggle();
   };
+
+  if (mode === 'hidden') {
+    return null;
+  }
 
   return (
     <div className="fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom,0px))+4.25rem)] sm:bottom-6 right-3.5 sm:right-6 z-40 flex items-center gap-3">

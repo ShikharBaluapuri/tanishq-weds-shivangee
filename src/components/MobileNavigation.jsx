@@ -1,7 +1,7 @@
 import React from 'react';
-import { Calendar, MapPin, Heart, CheckCircle2 } from 'lucide-react';
+import { Calendar, MapPin, Sparkles, CheckCircle2 } from 'lucide-react';
 
-export default function MobileNavigation({ onOpenRsvp }) {
+export default function MobileNavigation({ onOpenRsvp, onEnterStoryMode }) {
   const scrollTo = (id) => {
     const el = document.getElementById(id);
     if (el) {
@@ -17,7 +17,7 @@ export default function MobileNavigation({ onOpenRsvp }) {
       >
         <button
           onClick={() => scrollTo('itinerary')}
-          className="flex flex-col items-center justify-center py-1 px-3 text-[10px] font-cormorant uppercase tracking-wider text-[#343F35] hover:text-[#41584C] transition-colors"
+          className="flex flex-col items-center justify-center py-1 px-2.5 text-[9.5px] font-cormorant uppercase tracking-wider text-[#343F35] hover:text-[#41584C] transition-colors"
         >
           <Calendar className="w-3.5 h-3.5 text-[#C3A56B] mb-0.5" />
           <span>Events</span>
@@ -25,23 +25,25 @@ export default function MobileNavigation({ onOpenRsvp }) {
 
         <button
           onClick={() => scrollTo('venue-section')}
-          className="flex flex-col items-center justify-center py-1 px-3 text-[10px] font-cormorant uppercase tracking-wider text-[#343F35] hover:text-[#41584C] transition-colors"
+          className="flex flex-col items-center justify-center py-1 px-2.5 text-[9.5px] font-cormorant uppercase tracking-wider text-[#343F35] hover:text-[#41584C] transition-colors"
         >
           <MapPin className="w-3.5 h-3.5 text-[#41584C] mb-0.5" />
           <span>Venue</span>
         </button>
 
-        <button
-          onClick={() => scrollTo('blessings')}
-          className="flex flex-col items-center justify-center py-1 px-3 text-[10px] font-cormorant uppercase tracking-wider text-[#343F35] hover:text-[#41584C] transition-colors"
-        >
-          <Heart className="w-3.5 h-3.5 text-[#A76D6B] mb-0.5" />
-          <span>Blessings</span>
-        </button>
+        {onEnterStoryMode && (
+          <button
+            onClick={onEnterStoryMode}
+            className="flex flex-col items-center justify-center py-1 px-2.5 text-[9.5px] font-cormorant uppercase tracking-wider text-[#343F35] hover:text-[#41584C] transition-colors"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-[#C3A56B] mb-0.5" />
+            <span>Story</span>
+          </button>
+        )}
 
         <button
           onClick={onOpenRsvp}
-          className="flex items-center gap-1.5 py-1.5 px-4 rounded-full bg-[#41584C] text-[#F5F0E5] text-[11px] font-cormorant uppercase tracking-wider font-semibold shadow-sm border border-[#C3A56B]/40 hover:bg-[#2C3E34] transition-all"
+          className="flex items-center gap-1.5 py-1.5 px-3.5 rounded-full bg-[#41584C] text-[#F5F0E5] text-[10.5px] font-cormorant uppercase tracking-wider font-semibold shadow-sm border border-[#C3A56B]/40 hover:bg-[#2C3E34] transition-all"
         >
           <CheckCircle2 className="w-3 h-3 text-[#C3A56B]" />
           <span>RSVP</span>

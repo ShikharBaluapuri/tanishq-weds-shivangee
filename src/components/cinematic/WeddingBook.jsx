@@ -63,12 +63,13 @@ function downloadIcs(event) {
 
 /**
  * Traditional Book Hardcover Front Face
- * Features the minimalist Lord Ganesha line illustration (media_1794030072046_a66fd2fe.png)
- * Solid opaque royal forest-green leather with embossed gold foil details
+ * Features the minimalist Lord Ganesha line illustration stamped directly in gold foil
+ * on royal forest-green leather (#142118) — with NO cream/white background box.
+ * Simplistic & Sacred, with embossed gold title "THE CELEBRATIONS".
  */
 function BookCoverFront() {
   return (
-    <div className="relative w-full h-full bg-[#142118] text-[#FDFBF7] p-3.5 sm:p-6 flex flex-col items-center justify-between border-2 border-[#C3A56B]/70 rounded-r-2xl shadow-[0_24px_50px_rgba(20,30,22,0.6)] overflow-hidden select-none">
+    <div className="relative w-full h-full bg-[#142118] text-[#FDFBF7] p-4 sm:p-7 flex flex-col items-center justify-between border-2 border-[#C3A56B]/70 rounded-r-2xl shadow-[0_24px_50px_rgba(20,30,22,0.6)] overflow-hidden select-none">
       {/* Leather Grain Texture */}
       <div
         className="absolute inset-0 opacity-25 pointer-events-none"
@@ -79,9 +80,9 @@ function BookCoverFront() {
         }}
       />
 
-      {/* Embossed Gold Frames */}
-      <div className="absolute inset-2 border border-[#C3A56B]/45 rounded-xl pointer-events-none" />
-      <div className="absolute inset-3.5 border border-[#C3A56B]/25 rounded-lg pointer-events-none" />
+      {/* Embossed Double Gold Foil Frame */}
+      <div className="absolute inset-2 sm:inset-2.5 border border-[#C3A56B]/50 rounded-xl pointer-events-none" />
+      <div className="absolute inset-3.5 sm:inset-4 border border-[#C3A56B]/25 rounded-lg pointer-events-none" />
 
       {/* Corner Filigree Sprigs */}
       <div className="absolute top-2.5 right-2.5 pointer-events-none opacity-40 transform rotate-12 scale-70">
@@ -91,50 +92,45 @@ function BookCoverFront() {
         <BotanicalCornerSprig className="w-12 h-12 text-[#C3A56B]" />
       </div>
 
-      {/* Top Header */}
-      <div className="relative z-10 pt-1.5 flex flex-col items-center">
-        <span className="font-cormorant uppercase text-[9px] sm:text-[10.5px] tracking-[0.3em] text-[#C3A56B] font-semibold">
-          Shubh Vivah • Wedding Keepsake
-        </span>
-        <div className="w-12 h-[0.75px] bg-gradient-to-r from-transparent via-[#C3A56B]/70 to-transparent mt-1" />
+      {/* Top Header Flourish */}
+      <div className="relative z-10 pt-2 flex flex-col items-center">
+        <div className="flex items-center gap-2 text-[#C3A56B]">
+          <span className="w-6 h-[0.75px] bg-[#C3A56B]/60" />
+          <span className="text-[10px]">✧</span>
+          <span className="w-6 h-[0.75px] bg-[#C3A56B]/60" />
+        </div>
       </div>
 
-      {/* Centerpiece: Minimalist Lord Ganesha Line Illustration & Title */}
-      <div className="relative z-10 flex flex-col items-center text-center my-auto py-1">
-        {/* Lord Ganesha Line Art Frame */}
-        <div className="relative p-1.5 rounded-2xl bg-[#FCF9F2] border border-[#C3A56B]/60 shadow-md mb-2">
+      {/* Sacred Centerpiece: Lord Ganesha Gold Foil Line Art (Direct on Dark Leather) */}
+      <div className="relative z-10 flex flex-col items-center text-center my-auto py-2">
+        {/* Lord Ganesha Radiant Gold Line Illustration — Completely transparent background */}
+        <div className="relative mb-3 flex items-center justify-center">
           <img
-            src="/artwork/ganesh-cover-art.png"
-            alt="Lord Ganesha Sacred Line Art"
-            className="w-20 h-20 sm:w-26 sm:h-26 object-contain"
+            src="/artwork/ganesh-gold-transparent.png"
+            alt="Lord Ganesha Sacred Gold Line Art"
+            className="w-24 h-24 sm:w-32 sm:h-32 object-contain filter drop-shadow-[0_2px_12px_rgba(195,165,107,0.35)]"
             loading="eager"
           />
         </div>
 
-        {/* Embossed Gold Title */}
-        <h2 className="font-cormorant text-2xl sm:text-3xl font-bold tracking-[0.14em] text-[#FDFBF7] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]">
+        {/* Embossed Gold Title: THE CELEBRATIONS */}
+        <h2 className="font-cormorant text-2xl sm:text-3.5xl font-bold tracking-[0.16em] text-[#FDFBF7] uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
           The Celebrations
         </h2>
 
-        {/* Subtitle */}
-        <p className="font-cormorant text-[10.5px] sm:text-xs tracking-[0.25em] text-[#C3A56B] uppercase font-semibold mt-0.5">
-          Wedding Itinerary
-        </p>
-
         {/* Auspicious Shloka */}
-        <p className="font-devanagari text-[10px] sm:text-[11px] text-[#C3A56B]/95 mt-1.5 tracking-wide font-medium">
-          ॥ श्री गणेशाय नमः • शुभविवाह महोत्सव ॥
+        <p className="font-devanagari text-[10px] sm:text-[11px] text-[#C3A56B] mt-2 tracking-wide font-medium">
+          ॥ श्री गणेशाय नमः ॥
         </p>
       </div>
 
-      {/* Footer Dates */}
-      <div className="relative z-10 pb-0.5 flex flex-col items-center text-center">
-        <p className="font-cormorant text-[9.5px] sm:text-[10.5px] text-[#EAE2D3] tracking-[0.18em] uppercase font-medium">
-          14th – 15th February 2027
-        </p>
-        <p className="font-cormorant text-[9px] sm:text-[9.5px] text-[#C3A56B] tracking-[0.14em] uppercase">
-          The Waterstone Resort • Chhindwara
-        </p>
+      {/* Footer Minimalist Gold Star */}
+      <div className="relative z-10 pb-2 flex items-center justify-center">
+        <div className="flex items-center gap-2 text-[#C3A56B]/70">
+          <span className="w-8 h-[0.75px] bg-[#C3A56B]/40" />
+          <span className="text-[9px]">✧</span>
+          <span className="w-8 h-[0.75px] bg-[#C3A56B]/40" />
+        </div>
       </div>
     </div>
   );
@@ -609,111 +605,120 @@ function BookSpine() {
 }
 
 /**
- * Final Closed Cover & Concierge Contact Section
- * - Monogram Crest
+ * Final Keepsake Welcome Cover (Image 5)
+ * Pure, sacred conclusion to the cinematic experience:
+ * - Heirloom Monogram Crest
  * - WITH LOVE & RESPECT
  * - Awaiting to Welcome You All
  * - Baluapuri Family & Verma Family
- * - One-Tap Quick Contact & Assistance with 3 host cards
+ * - Botanical Gold Flourish Divider
+ * - Elegant luxury action buttons (RSVP Joyfully, Explore Classic Website, Replay Story)
+ * STRICT REQUIREMENT: Image 6 (the 3 host contact cards) is completely removed from this cinematic flow.
  */
-export function FinalCoverAndConcierge({ className = '' }) {
-  const CONTACTS = [
-    { name: 'Dr. Nidhi & Mr. Manish Baluapuri', number: '9425006278', role: 'Main Host Contact' },
-    { name: 'Late Shri Lalit Mohan Verma Family / Shikhar', number: '8623876930', role: 'Logistics & Guest Care' },
-    { name: 'Tanishq Baluapuri', number: '9167166675', role: 'Groom & Host' }
-  ];
-
+export function FinalWelcomeKeepsake({
+  onOpenRsvp,
+  onSwitchToClassic,
+  onScrollToTop,
+  className = ''
+}) {
   return (
-    <div className={`w-full max-w-lg mx-auto px-3 sm:px-4 text-center select-none ${className}`}>
-      {/* Final Cover Card Presentation */}
-      <div className="relative bg-[#FCF9F2] rounded-3xl p-5 sm:p-7 border border-[#C3A56B]/45 shadow-[0_24px_55px_rgba(20,30,22,0.28)] mb-4 flex flex-col items-center">
-        <div className="absolute inset-2 border border-[#C3A56B]/25 rounded-2xl pointer-events-none" />
+    <div className={`w-full max-w-md mx-auto px-4 text-center select-none ${className}`}>
+      {/* Final Cover Card Presentation (Matching Image 5) */}
+      <div className="relative bg-[#FCF9F2] rounded-3xl p-6 sm:p-9 border border-[#C3A56B]/50 shadow-[0_24px_55px_rgba(20,30,22,0.28)] flex flex-col items-center">
+        {/* Double Gold Inset Frame */}
+        <div className="absolute inset-2 sm:inset-3 border border-[#C3A56B]/30 rounded-2xl pointer-events-none" />
+        <div className="absolute inset-3.5 sm:inset-4.5 border border-[#C3A56B]/15 rounded-xl pointer-events-none" />
+
+        {/* Corner Botanical Sprigs */}
+        <div className="absolute top-2.5 right-2.5 pointer-events-none opacity-30 transform rotate-12 scale-70">
+          <BotanicalCornerSprig className="w-12 h-12 text-[#C3A56B]" />
+        </div>
+        <div className="absolute bottom-2.5 left-2.5 pointer-events-none opacity-30 transform -rotate-[165deg] scale-70">
+          <BotanicalCornerSprig className="w-12 h-12 text-[#C3A56B]" />
+        </div>
 
         {/* Monogram Heirloom Crest */}
-        <img
-          src="/monogram_gold_transparent.png"
-          alt="Tanishq and Shivangee Crest"
-          className="w-12 h-15 sm:w-15 sm:h-18 object-contain filter drop-shadow-xs mb-1.5"
-        />
+        <div className="relative z-10 mb-2">
+          <img
+            src="/monogram_gold_transparent.png"
+            alt="Tanishq and Shivangee Crest"
+            className="w-14 h-18 sm:w-16 sm:h-20 object-contain filter drop-shadow-xs"
+            loading="eager"
+          />
+        </div>
 
-        <span className="font-cormorant uppercase text-[10px] sm:text-xs tracking-[0.3em] text-[#657968] font-semibold">
+        {/* Auspicious Shloka */}
+        <p className="relative z-10 font-devanagari text-xs sm:text-sm text-[#A78343] font-semibold mb-1">
+          ॥ ॐ श्री गणेशाय नमः ॥
+        </p>
+
+        {/* Subtitle */}
+        <span className="relative z-10 font-cormorant uppercase text-[10.5px] sm:text-xs tracking-[0.3em] text-[#657968] font-semibold">
           With Love &amp; Respect
         </span>
 
-        <h3 className="font-cormorant text-2xl sm:text-3xl font-normal text-[#28382E] mt-1 tracking-tight max-w-md mx-auto leading-tight">
+        {/* Grand Headline */}
+        <h3 className="relative z-10 font-cormorant text-2xl sm:text-3.5xl font-normal text-[#28382E] mt-1.5 tracking-tight max-w-sm mx-auto leading-tight">
           Awaiting to Welcome You All
         </h3>
 
         {/* Families Line */}
-        <div className="flex items-center justify-center flex-nowrap w-full max-w-lg mx-auto mt-2.5 sm:mt-3 px-2">
-          <span className="font-cormorant font-bold text-[clamp(1rem,4vw,1.5rem)] text-[#28382E] whitespace-nowrap">
+        <div className="relative z-10 flex items-center justify-center flex-nowrap w-full max-w-sm mx-auto mt-3.5 sm:mt-4 px-2">
+          <span className="font-cormorant font-bold text-[clamp(1.05rem,4.2vw,1.55rem)] text-[#28382E] whitespace-nowrap">
             Baluapuri Family
           </span>
-          <span className="font-pinyon text-[clamp(1.3rem,4.8vw,2rem)] text-[#C3A56B] mx-2 sm:mx-3 shrink-0 select-none">
+          <span className="font-pinyon text-[clamp(1.35rem,5vw,2.1rem)] text-[#C3A56B] mx-2 sm:mx-3 shrink-0 select-none">
             &amp;
           </span>
-          <span className="font-cormorant font-bold text-[clamp(1rem,4vw,1.5rem)] text-[#28382E] whitespace-nowrap">
+          <span className="font-cormorant font-bold text-[clamp(1.05rem,4.2vw,1.55rem)] text-[#28382E] whitespace-nowrap">
             Verma Family
           </span>
         </div>
 
-        <div className="w-full max-w-xs mx-auto my-2.5">
+        {/* Botanical Divider */}
+        <div className="relative z-10 w-full max-w-xs mx-auto my-3.5">
           <BotanicalDivider className="w-full text-[#C3A56B]" />
         </div>
-      </div>
 
-      {/* One-Tap Quick Contact & Assistance Dock */}
-      <div className="p-3.5 sm:p-5 rounded-3xl bg-[#FCF9F2] border border-[#C3A56B]/40 shadow-md text-center">
-        <h4 className="font-cormorant uppercase text-[10.5px] sm:text-xs tracking-[0.25em] text-[#28382E] mb-0.5 font-semibold">
-          One-Tap Quick Contact &amp; Assistance
-        </h4>
-        <p className="font-cormorant italic text-[10px] sm:text-[11px] text-[#657968] mb-3 max-w-md mx-auto">
-          Reach out to our family coordinators for any travel, accommodation, or celebration assistance.
-        </p>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-2.5">
-          {CONTACTS.map((c, i) => (
-            <div
-              key={i}
-              className="p-2.5 rounded-2xl bg-[#F4EEE2] border border-[#C3A56B]/30 hover:border-[#C3A56B]/50 transition-colors shadow-2xs flex flex-col justify-between text-left"
+        {/* Luxury CTA Actions */}
+        <div className="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-2.5 w-full pt-1">
+          {onOpenRsvp && (
+            <button
+              type="button"
+              onClick={onOpenRsvp}
+              className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-[#344A3B] text-[#FDFBF7] text-xs font-cormorant uppercase tracking-[0.18em] font-semibold hover:bg-[#203025] hover:scale-102 transition-all shadow-sm border border-[#C3A56B]/40 flex items-center justify-center gap-1.5 cursor-pointer"
             >
-              <div>
-                <span className="text-[8.5px] uppercase font-sans font-medium tracking-wider text-[#657968] block">
-                  {c.role}
-                </span>
-                <strong className="text-[11px] sm:text-xs font-sans font-semibold text-[#28382E] block mt-0.5 leading-snug">
-                  {c.name}
-                </strong>
-                <div className="text-[10px] font-mono font-medium text-[#28382E] mt-1">
-                  +91 {c.number}
-                </div>
-              </div>
+              <span>RSVP Joyfully</span>
+            </button>
+          )}
 
-              <div className="flex items-center gap-1 mt-2.5 pt-2 border-t border-[#C3A56B]/20">
-                <a
-                  href={`tel:+91${c.number}`}
-                  className="flex-1 py-1 px-1.5 rounded-lg bg-[#28382E] text-[#FDFBF7] text-[10px] font-sans font-medium text-center hover:bg-[#18231B] transition-all flex items-center justify-center gap-1 shadow-xs"
-                >
-                  <Phone className="w-2.5 h-2.5 text-[#C3A56B]" />
-                  <span>Call</span>
-                </a>
-                <a
-                  href={`https://wa.me/91${c.number}?text=${encodeURIComponent('Hello! Looking forward to attending Tanishq & Shivangee’s wedding celebrations.')}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 py-1 px-1.5 rounded-lg bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/30 text-[#128C7E] text-[10px] font-sans font-medium text-center transition-all flex items-center justify-center gap-1"
-                >
-                  <MessageCircle className="w-2.5 h-2.5 text-[#25D366]" />
-                  <span>WhatsApp</span>
-                </a>
-              </div>
-            </div>
-          ))}
+          {onSwitchToClassic && (
+            <button
+              type="button"
+              onClick={onSwitchToClassic}
+              className="w-full sm:w-auto px-5 py-2.5 rounded-full bg-white text-[#28382E] text-xs font-cormorant uppercase tracking-[0.16em] font-semibold border border-[#C3A56B]/40 hover:bg-[#F4EEE2] transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <span>Explore Website</span>
+            </button>
+          )}
+
+          {onScrollToTop && (
+            <button
+              type="button"
+              onClick={onScrollToTop}
+              className="w-full sm:w-auto px-4 py-2.5 rounded-full bg-transparent text-[#657968] text-[11px] font-cormorant uppercase tracking-[0.16em] font-medium hover:text-[#28382E] transition-all flex items-center justify-center gap-1 cursor-pointer"
+            >
+              <span>↑ Top</span>
+            </button>
+          )}
         </div>
       </div>
     </div>
   );
 }
+
+// Backwards-compatible alias for existing imports
+export const FinalCoverAndConcierge = FinalWelcomeKeepsake;
 
 /**
  * Master 3D Animated Wedding Book Component

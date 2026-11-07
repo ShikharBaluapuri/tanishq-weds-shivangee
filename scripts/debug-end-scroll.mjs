@@ -33,33 +33,52 @@ async function run() {
       });
     }
 
+    await sendCDP('Page.enable');
+    await sendCDP('Runtime.enable');
+    await sendCDP('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 3, mobile: true });
     await sendCDP('Page.navigate', { url: 'http://127.0.0.1:3000/?mode=cinematic' });
     await new Promise((r) => { setTimeout(r, 2000); });
 
-    // Scroll to 100%
-    const res = await sendCDP('Runtime.evaluate', {
-      expression: '(() => { const max = document.documentElement.scrollHeight - window.innerHeight; window.scrollTo(0, max); return { scrollY: window.scrollY, max }; })()',
-      returnByValue: true
+    // Set instant scroll behavior
+    await sendCDP('Runtime.evaluate', {
+      expression: 'document.documentElement.style.scrollBehavior = "auto"; document.body.style.scrollBehavior = "auto";'
     });
-    console.log('Scroll metrics:', res.result.value);
 
-    await new Promise((r) => { setTimeout(r, 1000); });
-
-    const domCheck = await sendCDP('Runtime.evaluate', {
-      expression: `(() => {
-        const divs = Array.from(document.querySelectorAll("div")).filter(d => d.textContent.includes("Awaiting to Welcome"));
-        return divs.map(d => ({
-          text: d.textContent.slice(0, 50),
-          display: window.getComputedStyle(d).display,
-          opacity: window.getComputedStyle(d).opacity,
-          visibility: window.getComputedStyle(d).visibility,
-          zIndex: window.getComputedStyle(d).zIndex,
-          rect: d.getBoundingClientRect()
-        }));
-      })()`,
-      returnByValue: true
+    ws.addEventListener('message', (event) => {
+      try {
+        const p = JSON.parse(event.data);
+        if (p.method === 'Runtime.consoleAPICalled') {
+          console.log('[BROWSER CONSOLE]', ...p.params.args.map(a => a.value));
+        }
+      } catch {}
     });
-    console.log('Final welcome div search:', JSON.stringify(domCheck.result.value, null, 2));
+
+    // Test at different scroll positions
+    for (const s of [6100, 6200, 6250, 6300, 6320, 6329, 6330]) {
+      await sendCDP('Runtime.evaluate', {
+        expression: `window.scrollTo(0, ${s});`
+      });
+      await new Promise((r) => { setTimeout(r, 200); });
+      const check = await sendCDP('Runtime.evaluate', {
+        expression: `(() => {
+          const el = document.querySelector(".z-40.flex.items-center.justify-center");
+          return {
+            s: ${s},
+            scrollY: window.scrollY,
+            opacity: el ? el.style.opacity : null,
+            compOpacity: el ? window.getComputedStyle(el).opacity : null,
+            style: el ? el.getAttribute("style") : null
+          };
+        })()`,
+        returnByValue: true
+      });
+      console.log('Scroll check:', check.result.value);
+    }
+
+    const shot = await sendCDP('Page.captureScreenshot', { format: 'png' });
+    const fs = (await import('fs')).default;
+    fs.writeFileSync('C:\\Users\\Shikhar\\.gemini\\antigravity\\brain\\82dafc91-1507-4db3-8a02-cdb635762c6a\\cinematic_iphone_m18_final_welcome.png', Buffer.from(shot.data, 'base64'));
+    console.log('Saved cinematic_iphone_m18_final_welcome.png');
 
     ws.close();
   } finally {

@@ -49,25 +49,25 @@ export default function CoupleNamesReveal({
       {/* 1. Delicate Antique Gold Star/Diamond Ornament */}
       <motion.div
         style={{ opacity: starOpacity }}
-        className="flex items-center justify-center gap-2.5 mb-2.5 select-none"
+        className="flex items-center justify-center gap-3 sm:gap-4 mb-2 sm:mb-3 select-none"
       >
-        <div className="w-8 sm:w-16 h-[0.75px] bg-gradient-to-r from-transparent via-[#C3A56B]/60 to-[#C3A56B]" />
-        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" className="text-[#C3A56B] shrink-0">
+        <div className="w-10 sm:w-20 h-[0.75px] bg-gradient-to-r from-transparent via-[#C3A56B]/70 to-[#C3A56B]" />
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-[#C3A56B] shrink-0 drop-shadow-xs">
           <path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z" fill="currentColor" />
         </svg>
-        <div className="w-8 sm:w-16 h-[0.75px] bg-gradient-to-l from-transparent via-[#C3A56B]/60 to-[#C3A56B]" />
+        <div className="w-10 sm:w-20 h-[0.75px] bg-gradient-to-l from-transparent via-[#C3A56B]/70 to-[#C3A56B]" />
       </motion.div>
 
-      {/* 2. Master Centerpiece: Independent Sequential Name Calligraphy */}
+      {/* 2. Master Centerpiece: Grand, Romantic Three-Line Calligraphy */}
       <div
         style={{
           fontFamily: "'Tangerine', cursive",
           fontWeight: 700,
           textRendering: 'optimizeLegibility'
         }}
-        className="text-[clamp(2.4rem,7.5vw,5.2rem)] leading-[1.08] text-[#343F35] font-bold drop-shadow-[0_2px_14px_rgba(44,62,52,0.12)] flex flex-col items-center justify-center tracking-normal text-center select-none"
+        className="text-[clamp(2.85rem,9.2vw,5.8rem)] leading-[1.08] text-[#343F35] font-bold drop-shadow-[0_2px_16px_rgba(44,62,52,0.16)] flex flex-col items-center justify-center tracking-normal text-center select-none"
       >
-        {/* First Name: Tanishq Baluapuri (Reveals First) */}
+        {/* Line 1: Tanishq Baluapuri (Reveals First) */}
         <motion.span
           style={{ opacity: tanishqOpacity, y: tanishqY }}
           className="text-[#343F35] whitespace-nowrap inline-block"
@@ -75,19 +75,19 @@ export default function CoupleNamesReveal({
           Tanishq Baluapuri
         </motion.span>
 
-        {/* Ampersand: Antique Gold (Reveals Second) */}
+        {/* Line 2: Ampersand in Antique Gold (Reveals Second) */}
         <motion.span
           style={{
             opacity: ampersandOpacity,
             y: ampersandY,
             fontFamily: "'Tangerine', cursive"
           }}
-          className="text-[#C3A56B] font-bold text-[0.85em] my-[-0.15em] inline-block select-none"
+          className="text-[#C3A56B] font-bold text-[0.88em] my-[-0.14em] inline-block select-none"
         >
           &amp;
         </motion.span>
 
-        {/* Second Name: Shivangee Kushwah (Reveals Third) */}
+        {/* Line 3: Shivangee Kushwah (Reveals Third) */}
         <motion.span
           style={{ opacity: shivangeeOpacity, y: shivangeeY }}
           className="text-[#343F35] whitespace-nowrap inline-block"

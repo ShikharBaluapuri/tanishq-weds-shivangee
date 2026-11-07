@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Calendar, MapPin, Clock, ChevronDown, CheckCircle2 } from 'lucide-react';
+import { Calendar, MapPin, Clock, ChevronDown, CheckCircle2, Sparkles } from 'lucide-react';
 import { BotanicalDivider, BotanicalCornerSprig } from './BespokeIcons';
 
 function CountdownTile({ label, value, delay }) {
@@ -40,7 +40,7 @@ function CountdownTile({ label, value, delay }) {
   );
 }
 
-export default function HeroSection({ onOpenRsvp, onScrollToItinerary }) {
+export default function HeroSection({ onOpenRsvp, onScrollToItinerary, onEnterStoryMode }) {
   // Live countdown to Monday, February 15, 2027 09:00:00 IST (The Wedding Day)
   const TARGET_DATE = new Date('2027-02-15T09:00:00+05:30').getTime();
 
@@ -224,11 +224,21 @@ export default function HeroSection({ onOpenRsvp, onScrollToItinerary }) {
           </div>
         </div>
 
-        {/* Minimalist Action Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-1">
+        {/* Action Buttons: RSVP, Celebrations & Story Mode */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3.5 pt-1">
+          {onEnterStoryMode && (
+            <button
+              onClick={onEnterStoryMode}
+              className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-gradient-to-r from-[#FCF9F2] to-[#F5EEDC] text-[#343F35] font-cormorant uppercase tracking-[0.18em] text-xs font-semibold border border-[#C3A56B]/60 hover:bg-[#EAE2D3] transition-all flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-[#C3A56B]" />
+              <span>Story Mode</span>
+            </button>
+          )}
+
           <button
             onClick={onOpenRsvp}
-            className="w-full sm:w-auto px-8 py-3 rounded-full bg-[#41584C] text-[#F5F0E5] font-cormorant uppercase tracking-[0.2em] text-xs font-semibold shadow-md hover:bg-[#2C3E34] hover:scale-105 transition-all border border-[#C3A56B]/40 flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-7 py-2.5 rounded-full bg-[#41584C] text-[#F5F0E5] font-cormorant uppercase tracking-[0.18em] text-xs font-semibold shadow-md hover:bg-[#2C3E34] hover:scale-105 transition-all border border-[#C3A56B]/40 flex items-center justify-center gap-1.5"
           >
             <CheckCircle2 className="w-3.5 h-3.5 text-[#C3A56B]" />
             <span>RSVP Joyfully</span>
@@ -236,9 +246,9 @@ export default function HeroSection({ onOpenRsvp, onScrollToItinerary }) {
 
           <button
             onClick={onScrollToItinerary}
-            className="w-full sm:w-auto px-7 py-3 rounded-full bg-white text-[#343F35] font-cormorant uppercase tracking-[0.2em] text-xs font-semibold border border-[#C3A56B]/35 hover:bg-[#EAE2D3]/40 transition-all flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-white text-[#343F35] font-cormorant uppercase tracking-[0.18em] text-xs font-semibold border border-[#C3A56B]/35 hover:bg-[#EAE2D3]/40 transition-all flex items-center justify-center gap-1.5"
           >
-            <span>The Celebrations</span>
+            <span>Celebrations</span>
             <ChevronDown className="w-3.5 h-3.5 text-[#657968]" />
           </button>
         </div>

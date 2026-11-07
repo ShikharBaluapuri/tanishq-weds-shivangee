@@ -1,5 +1,6 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import { Volume2, VolumeX } from 'lucide-react';
 import ArtworkCanvas from './ArtworkCanvas';
 import HangingLantern from './HangingLantern';
 import CoupleNamesReveal from './CoupleNamesReveal';
@@ -7,7 +8,7 @@ import FallingPetals from './FallingPetals';
 import UnrollingParchment from './UnrollingParchment';
 import WeddingCountdown from './WeddingCountdown';
 import WeddingBook, { FinalCoverAndConcierge } from './WeddingBook';
-import AudioPlayer from '../AudioPlayer';
+import AudioPlayer, { royalAudioEngine } from '../AudioPlayer';
 
 /**
  * MASTER SINGLE-STAGE CINEMATIC WEDDING INVITATION
@@ -35,11 +36,24 @@ export default function CinematicInvitation({ onSwitchToClassic, onOpenRsvp }) {
     window.scrollTo(0, 0);
   }, []);
 
-  // Single Master Scroll Runway Progress (0.00 to 1.00)
-  const { scrollYProgress } = useScroll({
-    target: masterRunwayRef,
-    offset: ['start start', 'end end']
-  });
+  // Single Master Window Scroll Progress (0.00 to 1.00)
+  const { scrollYProgress } = useScroll();
+
+  // Ambient Music State Hook
+  const [isPlayingMusic, setIsPlayingMusic] = useState(() => royalAudioEngine.isPlaying);
+
+  useEffect(() => {
+    const unsub = royalAudioEngine.subscribe(setIsPlayingMusic);
+    return () => unsub();
+  }, []);
+
+  const handleToggleMusic = () => {
+    royalAudioEngine.toggle();
+  };
+
+  const handleScrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   // --------------------------------------------------------------------------
   // BACKGROUND ARTWORK & LANTERNS CONTROLS
@@ -183,31 +197,62 @@ export default function CinematicInvitation({ onSwitchToClassic, onOpenRsvp }) {
   );
 
   // --------------------------------------------------------------------------
-  // SCENE 5: FINAL WELCOME & ONE-TAP CONCIERGE DOCK (0.975 - 1.00)
+  // SCENE 5: FINAL WELCOME & ONE-TAP CONCIERGE DOCK (0.95 - 1.00)
   // --------------------------------------------------------------------------
   const finalWelcomeOpacity = useTransform(
     scrollYProgress,
-    [0.975, 0.995],
-    prefersReducedMotion ? [1, 1] : [0, 1]
+    (v) => {
+      if (prefersReducedMotion) return v >= 0.95 ? 1 : 0;
+      if (v < 0.95) return 0;
+      if (v >= 0.98) return 1;
+      return (v - 0.95) / 0.03;
+    }
   );
   const finalWelcomeScale = useTransform(
     scrollYProgress,
-    [0.975, 0.995],
-    prefersReducedMotion ? [1, 1] : [0.96, 1]
+    (v) => {
+      if (prefersReducedMotion) return 1;
+      if (v < 0.95) return 0.96;
+      if (v >= 0.98) return 1;
+      return 0.96 + ((v - 0.95) / 0.03) * 0.04;
+    }
   );
   const finalWelcomeDisplay = useTransform(
     scrollYProgress,
-    (v) => (v < 0.97 ? 'none' : 'flex')
+    (v) => (v < 0.95 ? 'none' : 'flex')
   );
 
   return (
     <div className="relative w-full bg-[#FDFBF7] text-[#343F35] overflow-x-clip selection:bg-[#B48A43]/20">
       
-      {/* 1. Ambient Wedding Soundtrack Engine */}
-      <AudioPlayer autoStart={true} />
+      {/* 1. Ambient Wedding Soundtrack Engine (Background audio element only) */}
+      <AudioPlayer autoStart={true} mode="hidden" />
 
-      {/* 2. Top Minimalist Return to Classic / Navigation Pill */}
+      {/* 2. Top Header Dock: Controls for Music and Classic Return */}
       <header className="fixed top-3.5 right-3.5 sm:top-5 sm:right-6 z-50 flex items-center gap-2 pointer-events-auto">
+        {/* Sleek Music Toggle Pill */}
+        <button
+          type="button"
+          onClick={handleToggleMusic}
+          className="px-3 py-1.5 rounded-full bg-[#FDFBF7]/92 border border-[#B48A43]/40 text-[#343F35] text-[10.5px] sm:text-[11px] font-cormorant uppercase tracking-[0.16em] font-semibold hover:bg-[#344A3B] hover:text-[#FDFBF7] transition-all shadow-xs flex items-center gap-1.5 cursor-pointer backdrop-blur-md"
+          title={isPlayingMusic ? 'Mute Wedding Music' : 'Play Wedding Music'}
+          aria-label={isPlayingMusic ? 'Mute Wedding Music' : 'Play Wedding Music'}
+        >
+          {isPlayingMusic ? (
+            <>
+              <Volume2 className="w-3.5 h-3.5 text-[#B48A43]" />
+              <span className="hidden sm:inline">Music</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#B48A43] animate-ping" />
+            </>
+          ) : (
+            <>
+              <VolumeX className="w-3.5 h-3.5 text-[#657968]" />
+              <span className="hidden sm:inline">Muted</span>
+            </>
+          )}
+        </button>
+
+        {/* Return to Classic View Pill */}
         {onSwitchToClassic && (
           <button
             type="button"
@@ -361,7 +406,11 @@ export default function CinematicInvitation({ onSwitchToClassic, onOpenRsvp }) {
             }}
             className="absolute inset-0 z-40 flex items-center justify-center p-3 sm:p-6 pointer-events-auto overflow-y-auto"
           >
-            <FinalCoverAndConcierge />
+            <FinalCoverAndConcierge
+              onOpenRsvp={onOpenRsvp}
+              onSwitchToClassic={onSwitchToClassic}
+              onScrollToTop={handleScrollToTop}
+            />
           </motion.div>
 
         </div>

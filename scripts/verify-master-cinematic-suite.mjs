@@ -112,6 +112,9 @@ async function runTestSuite() {
 
       await sendCDP('Page.navigate', { url: 'http://127.0.0.1:3000/?mode=cinematic' });
       await new Promise((r) => { setTimeout(r, 2000); });
+      await sendCDP('Runtime.evaluate', {
+        expression: `document.documentElement.style.scrollBehavior = 'auto'; document.body.style.scrollBehavior = 'auto';`
+      });
 
       // Determine total scroll height
       const runwayMetrics = await sendCDP('Runtime.evaluate', {
