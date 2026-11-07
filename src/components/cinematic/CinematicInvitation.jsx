@@ -179,47 +179,47 @@ export default function CinematicInvitation({ onSwitchToClassic, onOpenRsvp }) {
   };
 
   // --------------------------------------------------------------------------
-  // SCENE 4: 3D WEDDING BOOK (0.68 - 0.985)
+  // SCENE 4: 3D WEDDING BOOK (0.68 - 0.98)
   // --------------------------------------------------------------------------
   const bookOpacity = useTransform(
     scrollYProgress,
-    [0.66, 0.70, 0.98, 0.99],
+    [0.66, 0.70, 0.97, 0.985],
     prefersReducedMotion ? [1, 1, 1, 1] : [0, 1, 1, 0]
   );
   const bookScale = useTransform(
     scrollYProgress,
-    [0.66, 0.70, 0.98, 0.99],
+    [0.66, 0.70, 0.97, 0.985],
     prefersReducedMotion ? [1, 1, 1, 1] : [0.94, 1, 1, 0.94]
   );
   const bookDisplay = useTransform(
     scrollYProgress,
-    (v) => (v < 0.65 || v >= 0.995 ? 'none' : 'flex')
+    (v) => (v < 0.65 || v >= 0.99 ? 'none' : 'flex')
   );
 
   // --------------------------------------------------------------------------
-  // SCENE 5: FINAL WELCOME & ONE-TAP CONCIERGE DOCK (0.98 - 1.00)
+  // SCENE 5: FINAL WELCOME & ONE-TAP CONCIERGE DOCK (0.975 - 1.00)
   // --------------------------------------------------------------------------
   const finalWelcomeOpacity = useTransform(
     scrollYProgress,
     (v) => {
-      if (prefersReducedMotion) return v >= 0.98 ? 1 : 0;
-      if (v < 0.98) return 0;
-      if (v >= 0.995) return 1;
-      return (v - 0.98) / 0.015;
+      if (prefersReducedMotion) return v >= 0.975 ? 1 : 0;
+      if (v < 0.975) return 0;
+      if (v >= 0.99) return 1;
+      return (v - 0.975) / 0.015;
     }
   );
   const finalWelcomeScale = useTransform(
     scrollYProgress,
     (v) => {
       if (prefersReducedMotion) return 1;
-      if (v < 0.98) return 0.96;
-      if (v >= 0.995) return 1;
-      return 0.96 + ((v - 0.98) / 0.015) * 0.04;
+      if (v < 0.975) return 0.96;
+      if (v >= 0.99) return 1;
+      return 0.96 + ((v - 0.975) / 0.015) * 0.04;
     }
   );
   const finalWelcomeDisplay = useTransform(
     scrollYProgress,
-    (v) => (v < 0.98 ? 'none' : 'flex')
+    (v) => (v < 0.975 ? 'none' : 'flex')
   );
 
   return (

@@ -314,60 +314,53 @@ export default function UnrollingParchment({
               <div className="w-8 sm:w-14 h-[0.75px] bg-[#C3A56B]/50" />
             </motion.div>
 
-            {/* SECTION E: Couple Names Centerpiece in Pinyon Script Calligraphy Matching Reference Crop */}
+            {/* SECTION E: Couple Names Centerpiece in Tangerine Calligraphy (Image 6 Reference) */}
             <motion.div
               style={{ opacity: prefersReducedMotion ? 1 : opacityNames }}
-              className="my-0.5 sm:my-1 w-full flex items-center justify-center overflow-visible"
+              className="my-1 sm:my-1.5 w-full flex items-center justify-center"
             >
               <h2
                 style={{
-                  fontFamily: "'Pinyon Script', cursive",
+                  fontFamily: "'Tangerine', cursive",
+                  fontWeight: 700,
                   textRendering: 'optimizeLegibility'
                 }}
-                className="text-[clamp(2.1rem,6vw,2.9rem)] sm:text-[clamp(2.4rem,3.2vw,3.3rem)] leading-tight text-[#2D4A3E] font-normal whitespace-nowrap drop-shadow-xs inline-flex items-center justify-center tracking-normal select-none"
+                className="text-[clamp(2.8rem,8.2vw,4.8rem)] leading-none text-[#2C3E34] font-bold whitespace-nowrap drop-shadow-xs inline-flex items-center justify-center tracking-normal select-none"
               >
-                <span className="text-[#2D4A3E]">Tanishq</span>
+                <span className="text-[#2C3E34]">Tanishq</span>
                 <span
-                  style={{
-                    fontFamily: "'Cormorant Garamond', Georgia, serif",
-                    fontStyle: 'italic',
-                    fontWeight: 300
-                  }}
-                  className="text-[0.62em] text-[#C3A56B] mx-1.5 sm:mx-3 inline-block select-none"
+                  style={{ fontFamily: "'Tangerine', cursive" }}
+                  className="font-bold text-[0.82em] text-[#C3A56B] mx-2 sm:mx-3.5 inline-block select-none"
                 >
                   &amp;
                 </span>
-                <span className="text-[#2D4A3E]">Shivangee</span>
+                <span className="text-[#2C3E34]">Shivangee</span>
               </h2>
             </motion.div>
 
-            {/* SECTION F: Family Introduction / Lineage (Balanced Symmetrical Layout Matching Reference Card) */}
+            {/* SECTION F: Family Introduction / Lineage (Stacked on mobile, side-by-side on desktop - Image 6 Reference) */}
             <motion.div
               style={{ opacity: prefersReducedMotion ? 1 : opacityLineage }}
-              className="w-full flex flex-row items-center justify-center gap-1 sm:gap-2.5 text-[7.5px] xs:text-[8.5px] sm:text-[10.5px] font-cormorant uppercase tracking-[0.08em] sm:tracking-[0.16em] text-[#657968] font-medium my-1.5 px-0.5"
+              className="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-3 text-[10px] sm:text-[11.5px] font-cormorant uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#657968] font-medium my-2 text-center"
             >
-              <span className="text-right sm:text-center flex-1 leading-tight">
-                SON OF DR. NIDHI &amp; MR. MANISH BALUAPURI
-              </span>
-              <span className="text-[#C3A56B] select-none shrink-0 px-0.5">•</span>
-              <span className="text-left sm:text-center flex-1 leading-tight">
-                DAUGHTER OF MRS. SHWETA &amp; MR. TARUN KUSHWAH
-              </span>
+              <span>SON OF DR. NIDHI &amp; MR. MANISH BALUAPURI</span>
+              <span className="hidden sm:inline text-[#C3A56B] select-none">•</span>
+              <span>DAUGHTER OF MRS. SHWETA &amp; MR. TARUN KUSHWAH</span>
             </motion.div>
 
-            {/* SECTION G & H: Auspicious Date & Venue Capsule Badge (Single Symmetrical Row Matching Reference Card) */}
+            {/* SECTION G & H: Auspicious Date & Venue Capsule Badge (Image 6 Reference) */}
             <motion.div
               style={{ opacity: prefersReducedMotion ? 1 : opacityPill }}
-              className="w-full max-w-md mt-2 px-2.5 py-1.5 sm:px-5 sm:py-2 rounded-full bg-[#EAE2D3]/90 border border-[#C3A56B]/40 text-[#343F35] shadow-2xs flex flex-row items-center justify-center gap-1.5 sm:gap-2.5 text-[8px] xs:text-[9px] sm:text-[11px] font-cormorant uppercase tracking-[0.08em] sm:tracking-[0.14em]"
+              className="w-full max-w-sm sm:max-w-md mt-2.5 px-4 py-2 sm:px-6 sm:py-2.5 rounded-2xl sm:rounded-full bg-[#EAE2D3]/90 border border-[#C3A56B]/40 text-[#343F35] shadow-2xs flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-3 text-[10px] sm:text-[11px] font-cormorant uppercase tracking-[0.14em]"
             >
-              <div className="flex items-center justify-center gap-1 font-medium shrink-0">
-                <Calendar className="w-3 h-3 text-[#B48A43] shrink-0" />
-                <span className="whitespace-nowrap">14TH – 15TH FEBRUARY 2027</span>
+              <div className="flex items-center justify-center gap-1.5 font-medium whitespace-nowrap">
+                <Calendar className="w-3.5 h-3.5 text-[#B48A43] shrink-0" />
+                <span>14TH – 15TH FEBRUARY 2027</span>
               </div>
-              <span className="text-[#C3A56B] select-none shrink-0">•</span>
-              <div className="flex items-center justify-center gap-1 font-medium shrink-0 text-center">
-                <MapPin className="w-3 h-3 text-[#41584C] shrink-0" />
-                <span className="whitespace-nowrap font-medium">
+              <span className="hidden sm:inline text-[#C3A56B] select-none">•</span>
+              <div className="flex items-center justify-center gap-1.5 font-medium text-center">
+                <MapPin className="w-3.5 h-3.5 text-[#41584C] shrink-0" />
+                <span className="leading-tight font-medium">
                   THE WATERSTONE RESORT, CHHINDWARA
                 </span>
               </div>
