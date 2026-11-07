@@ -15,3 +15,4 @@ console.log('Image count:', images ? images.length : 0);
 if (images) {
   images.forEach((img, i) => console.log('Image', i, img.slice(0, 120)));
 }
+

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Clock, CheckCircle2, ChevronDown } from 'lucide-react';
+import { Clock, CheckCircle2, BookOpen } from 'lucide-react';
 import { BotanicalDivider } from '../BespokeIcons';
 
 /**
@@ -12,17 +12,16 @@ function CountdownCard({ label, value, delay = 0 }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14, scale: 0.95 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
-      className="flex flex-col items-center justify-center p-3 sm:p-5 rounded-2xl bg-[#EAE2D3]/85 border border-[#C3A56B]/40 shadow-sm relative overflow-hidden backdrop-blur-xs min-w-0"
+      initial={{ opacity: 0, y: 12, scale: 0.96 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.5, delay, ease: [0.16, 1, 0.3, 1] }}
+      className="flex flex-col items-center justify-center p-2.5 sm:p-4 rounded-2xl bg-[#F4EEE2] border border-[#C3A56B]/45 shadow-sm relative overflow-hidden min-w-0"
     >
       {/* Specular Top Hairline Accent */}
-      <div className="absolute top-0 inset-x-0 h-[1px] bg-white/50 pointer-events-none" />
+      <div className="absolute top-0 inset-x-0 h-[1px] bg-white/70 pointer-events-none" />
 
       {/* Numerical Digit Display */}
-      <div className="h-10 sm:h-14 flex items-center justify-center relative overflow-hidden w-full">
+      <div className="h-9 sm:h-12 flex items-center justify-center relative overflow-hidden w-full">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
             key={formatted}
@@ -30,7 +29,7 @@ function CountdownCard({ label, value, delay = 0 }) {
             animate={{ y: '0%', opacity: 1 }}
             exit={{ y: '-100%', opacity: 0 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="text-2xl sm:text-4xl md:text-5xl font-bold font-times text-[#343F35] tabular-nums select-none tracking-tight leading-none inline-flex items-center justify-center py-0.5"
+            className="text-2xl sm:text-4xl md:text-5xl font-bold font-times text-[#28382E] tabular-nums select-none tracking-tight leading-none inline-flex items-center justify-center py-0.5"
             style={{
               fontVariantNumeric: 'tabular-nums lining-nums',
               fontFeatureSettings: '"tnum" 1, "lnum" 1'
@@ -42,7 +41,7 @@ function CountdownCard({ label, value, delay = 0 }) {
       </div>
 
       {/* Unit Subtitle */}
-      <span className="text-[9px] sm:text-[10.5px] font-sans font-medium tracking-[0.18em] uppercase text-[#657968] mt-1 select-none">
+      <span className="text-[8.5px] sm:text-[10px] font-sans font-semibold tracking-[0.2em] uppercase text-[#657968] mt-1 select-none">
         {label}
       </span>
     </motion.div>
@@ -50,15 +49,21 @@ function CountdownCard({ label, value, delay = 0 }) {
 }
 
 /**
- * Scene 2: Cinematic Wedding Countdown Section
- * Recreates the exact design language from the reference screenshot:
+ * Scene 3: Master Scroll-Controlled Wedding Countdown Section
+ * Recreates the exact design language from the reference:
  * - Dynamic countdown to Sunday, 14 February 2027 09:00 AM IST (Asia/Kolkata)
  * - 4 Warm beige cards (DAYS, HOURS, MINS, SECS) with large Times New Roman tabular numbers
  * - Button 1: RSVP JOYFULLY (opens RSVP modal)
- * - Button 2: THE CELEBRATIONS (smooth scrolls to the 3D Wedding Book)
+ * - Button 2: THE CELEBRATIONS (smoothly scrolls to the 3D Wedding Book)
  */
-export default function WeddingCountdown({ onOpenRsvp, onScrollToBook }) {
-  // Target: Sunday, February 14, 2027 09:00:00 IST (Ganesh Poojan & Festivities kickoff)
+export default function WeddingCountdown({
+  onOpenRsvp,
+  onScrollToBook,
+  opacity = 1,
+  scale = 1,
+  y = 0,
+  className = ''
+}) {
   const TARGET_TIMESTAMP = new Date('2027-02-14T09:00:00+05:30').getTime();
 
   const [timeLeft, setTimeLeft] = useState({
@@ -91,108 +96,66 @@ export default function WeddingCountdown({ onOpenRsvp, onScrollToBook }) {
     return () => clearInterval(interval);
   }, [TARGET_TIMESTAMP]);
 
-  const handleScrollToBook = () => {
-    if (onScrollToBook) {
-      onScrollToBook();
-      return;
-    }
-    const target = document.getElementById('wedding-book');
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
-    <section
-      id="wedding-countdown"
-      className="relative w-full py-16 sm:py-24 px-4 sm:px-6 bg-[#F0E3D4] overflow-hidden select-none"
+    <motion.div
+      style={{ opacity, scale, y }}
+      className={`w-full max-w-lg mx-auto px-4 select-none ${className}`}
     >
-      {/* Delicate Ambient Vignette */}
-      <div
-        className="absolute inset-0 opacity-25 pointer-events-none"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle at 50% 50%, rgba(195, 165, 107, 0.12) 0%, transparent 75%)'
-        }}
-      />
+      {/* Editorial Card Backing for 100% Contrast & Luxury Presentation */}
+      <div className="relative bg-[#FCF9F2]/96 rounded-3xl p-5 sm:p-7 border border-[#C3A56B]/45 shadow-[0_20px_50px_rgba(20,30,22,0.22)] backdrop-blur-xs text-center">
+        <div className="absolute inset-2 border border-[#C3A56B]/25 rounded-2xl pointer-events-none" />
 
-      <div className="relative z-10 max-w-xl mx-auto flex flex-col items-center text-center">
-
-        {/* Section Heading with Small Gold Clock */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="flex items-center justify-center gap-2 mb-2 text-[#657968]"
-        >
-          <Clock className="w-3.5 h-3.5 text-[#C3A56B] shrink-0" />
-          <span className="font-cormorant uppercase text-[11px] sm:text-xs tracking-[0.25em] font-semibold">
-            Counting Down to the Shubh Vivah
+        {/* Decorative Top Flourish */}
+        <div className="flex items-center justify-center gap-2 mb-1.5 select-none">
+          <Clock className="w-3.5 h-3.5 text-[#C3A56B]" />
+          <span className="font-cormorant uppercase text-[10px] sm:text-xs tracking-[0.28em] text-[#A78343] font-semibold">
+            Auspicious Muhurat
           </span>
-        </motion.div>
-
-        {/* Auspicious Tagline */}
-        <motion.h3
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="font-cormorant text-2xl sm:text-3xl text-[#343F35] font-normal tracking-tight mb-6"
-        >
-          Until We Celebrate Together
-        </motion.h3>
-
-        {/* The 4 Countdown Cards Grid */}
-        <div className="w-full grid grid-cols-4 gap-2 sm:gap-4 max-w-md sm:max-w-lg mb-8">
-          <CountdownCard label="Days" value={timeLeft.days} delay={0.15} />
-          <CountdownCard label="Hours" value={timeLeft.hours} delay={0.25} />
-          <CountdownCard label="Mins" value={timeLeft.minutes} delay={0.35} />
-          <CountdownCard label="Secs" value={timeLeft.seconds} delay={0.45} />
         </div>
 
-        {/* Delicate Gold Divider */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="w-full max-w-xs mb-8"
-        >
-          <BotanicalDivider className="w-full text-[#C3A56B]" />
-        </motion.div>
+        {/* Main Section Heading */}
+        <h3 className="font-cormorant text-2xl sm:text-3xl md:text-[2.2rem] font-bold text-[#28382E] tracking-tight leading-tight uppercase mb-1">
+          Counting Down to the Shubh Vivah
+        </h3>
 
-        {/* Action Buttons: RSVP JOYFULLY & THE CELEBRATIONS */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 w-full max-w-md"
-        >
-          {/* Button 1: RSVP Joyfully */}
+        <p className="font-cormorant italic text-xs sm:text-sm text-[#55695A] mb-5 max-w-sm mx-auto">
+          Anticipating the blessed moments of celebration in Chhindwara
+        </p>
+
+        {/* 4 Countdown Tile Cards */}
+        <div className="grid grid-cols-4 gap-2 sm:gap-3 max-w-sm mx-auto mb-5">
+          <CountdownCard label="DAYS" value={timeLeft.days} delay={0.05} />
+          <CountdownCard label="HOURS" value={timeLeft.hours} delay={0.10} />
+          <CountdownCard label="MINS" value={timeLeft.minutes} delay={0.15} />
+          <CountdownCard label="SECS" value={timeLeft.seconds} delay={0.20} />
+        </div>
+
+        {/* Action Buttons: RSVP Joyfully & The Celebrations */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 max-w-sm mx-auto">
           <button
             type="button"
             onClick={onOpenRsvp}
-            className="w-full sm:w-auto px-7 py-3 sm:px-8 sm:py-3.5 rounded-full bg-[#344A3B] hover:bg-[#25352A] text-[#FDFBF7] text-xs font-cormorant uppercase tracking-[0.18em] font-semibold transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer border border-[#C3A56B]/30 active:scale-[0.98]"
+            className="w-full sm:w-auto flex-1 py-2.5 px-4 rounded-full bg-[#28382E] text-[#FDFBF7] text-xs sm:text-[12.5px] font-cormorant uppercase tracking-[0.18em] font-semibold shadow-md hover:bg-[#18231B] transition-all cursor-pointer flex items-center justify-center gap-1.5 border border-[#C3A56B]/40"
           >
-            <CheckCircle2 className="w-4 h-4 text-[#C3A56B] shrink-0" />
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#C3A56B]" />
             <span>RSVP Joyfully</span>
           </button>
 
-          {/* Button 2: The Celebrations */}
           <button
             type="button"
-            onClick={handleScrollToBook}
-            className="w-full sm:w-auto px-7 py-3 sm:px-8 sm:py-3.5 rounded-full bg-[#FDFBF7] hover:bg-[#F5F0E5] text-[#343F35] text-xs font-cormorant uppercase tracking-[0.18em] font-semibold transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-2 cursor-pointer border border-[#C3A56B]/50 active:scale-[0.98]"
+            onClick={onScrollToBook}
+            className="w-full sm:w-auto flex-1 py-2.5 px-4 rounded-full bg-[#FCF9F2] text-[#28382E] text-xs sm:text-[12.5px] font-cormorant uppercase tracking-[0.18em] font-semibold shadow-xs hover:bg-[#EAE2D3] transition-all cursor-pointer flex items-center justify-center gap-1.5 border border-[#C3A56B]/55"
           >
+            <BookOpen className="w-3.5 h-3.5 text-[#28382E]" />
             <span>The Celebrations</span>
-            <ChevronDown className="w-3.5 h-3.5 text-[#C3A56B] shrink-0" />
           </button>
-        </motion.div>
+        </div>
 
+        {/* Bottom Botanical Divider */}
+        <div className="w-32 sm:w-40 mx-auto mt-4 opacity-60">
+          <BotanicalDivider className="w-full text-[#C3A56B]" />
+        </div>
       </div>
-    </section>
+    </motion.div>
   );
 }
-

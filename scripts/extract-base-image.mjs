@@ -9,3 +9,4 @@ if (match) {
 } else {
   console.log('No base64 match found');
 }
+
