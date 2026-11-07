@@ -195,3 +195,4 @@ export default function WeddingCountdown({ onOpenRsvp, onScrollToBook }) {
     </section>
   );
 }
+
