@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { CheckCircle2, Sparkles } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 
 export default function Navbar({ onOpenRsvp, onEnterStoryMode }) {
   const [scrolled, setScrolled] = useState(false);
@@ -72,20 +72,8 @@ export default function Navbar({ onOpenRsvp, onEnterStoryMode }) {
             </button>
           </div>
 
-          {/* Action Buttons: Story Mode + RSVP */}
+          {/* Action Button: RSVP Only (Clean & Uncrowded) */}
           <div className="flex items-center gap-2 shrink-0">
-            {onEnterStoryMode && (
-              <button
-                onClick={onEnterStoryMode}
-                className="px-3 sm:px-4 py-1.5 rounded-full bg-[#FAF8F2] text-[#343F35] text-[11px] sm:text-xs font-cormorant uppercase tracking-[0.16em] font-semibold hover:bg-[#EAE2D3]/70 transition-all border border-[#C3A56B]/40 flex items-center gap-1.5 shadow-2xs cursor-pointer"
-                title="Experience Continuous Cinematic Story Mode"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-[#C3A56B]" />
-                <span className="hidden sm:inline">Story Mode</span>
-                <span className="sm:hidden">Story</span>
-              </button>
-            )}
-
             <button
               onClick={onOpenRsvp}
               className="px-3.5 sm:px-5 py-1.5 rounded-full bg-[#41584C] text-[#F5F0E5] text-[11px] sm:text-xs font-cormorant uppercase tracking-[0.16em] sm:tracking-[0.18em] font-semibold hover:bg-[#2C3E34] hover:scale-105 transition-all border border-[#C3A56B]/40 flex items-center gap-1.5 shadow-sm"

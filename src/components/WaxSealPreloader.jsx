@@ -90,7 +90,7 @@ export default function WaxSealPreloader({ onOpenInvitation, initialOpen = false
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.02 }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-50 h-[100dvh] max-h-[100dvh] w-screen overflow-hidden flex flex-col items-center justify-between py-2 sm:py-4 px-3 sm:px-6 bg-heritage-atmosphere select-none box-border"
+          className="fixed inset-0 z-[70] h-[100dvh] max-h-[100dvh] w-screen overflow-hidden flex flex-col items-center justify-between py-2 sm:py-4 px-3 sm:px-6 bg-heritage-atmosphere select-none box-border"
         >
           {/* Background Ambient Glow & Paper Texture */}
           <div className="absolute inset-0 overflow-hidden pointer-events-none">

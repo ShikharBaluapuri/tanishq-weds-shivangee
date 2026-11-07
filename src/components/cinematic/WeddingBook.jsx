@@ -158,47 +158,52 @@ function BookCoverInside() {
 }
 
 /**
- * Day 1 Page: Jashn (14 February 2027)
+ * Day 1 Page: Jashn & Festivities (14 February 2027)
+ * Authentic luxury stationery editorial layout inspired by genuine wedding invitation print.
+ * Symmetrical, airy, gold hairline dividers, Devanagari invocation, zero blocky cards.
  */
 function Day1Page() {
   const triggerHaldiSplash = (e) => {
-    e.stopPropagation();
+    if (e && e.stopPropagation) e.stopPropagation();
     confetti({
-      particleCount: 40,
+      particleCount: 50,
       spread: 65,
-      origin: { y: 0.6 },
-      colors: ['#C3A56B', '#FDFBF7', '#EAE2D3', '#657968', '#E2CA94', '#A76D6B'],
+      origin: { y: 0.65 },
+      colors: ['#F9D949', '#F4A261', '#E76F51', '#C3A56B', '#FDFBF7'],
       shapes: ['circle'],
-      scalar: 1.2
+      scalar: 1.15
     });
   };
 
   const day1Events = [
     {
       id: 'ganesh-poojan',
-      title: 'Ganesh Poojan, Mandap & Mamera',
-      time: '9:00 AM Onwards',
-      venue: 'The Hut – Garden Estate',
-      subtitle: 'Auspicious Vedic chants and family blessings.',
-      calStart: '20270214T033000Z',
+      time: '10:00 AM',
+      venue: 'The Waterstone Resort',
+      title: 'Ganesh Poojan',
+      shloka: '॥ श्री गणेशाय नमः ॥',
+      desc: 'Invoking divine auspicious blessings for a prosperous union and joyful celebrations.',
+      calStart: '20270214T043000Z',
       calEnd: '20270214T063000Z'
     },
     {
       id: 'haldi-carnival',
+      time: '12:00 PM',
+      venue: 'Poolside Courtyard',
       title: 'Rangrez Haldi Carnival',
-      time: '12:00 Noon Onwards',
-      venue: 'The Pool Side – Courtyard',
-      subtitle: 'Haldi, Phool & Pool party with poolside feast.',
+      tagline: 'मेरे रंग में रंगने वाली...',
+      desc: 'Haldi, Phool & Poolside festivities with vibrant music and traditional lunch.',
       isHaldi: true,
       calStart: '20270214T063000Z',
       calEnd: '20270214T103000Z'
     },
     {
       id: 'sham-e-sangeet',
-      title: 'Sham-e-Sangeet',
-      time: '6:00 PM Onwards',
+      time: '6:00 PM',
       venue: 'The Garden Estate',
-      subtitle: 'Ring Ceremony at 6:00 PM with Cocktails & Music.',
+      title: 'Sham-e-Sangeet & Ring Ceremony',
+      tagline: 'Will you be my Valentine...',
+      desc: 'Ring Ceremony at 6:00 PM, followed by Aashish Vachan, dance performances, cocktails & dinner.',
       calStart: '20270214T123000Z',
       calEnd: '20270214T183000Z'
     }
@@ -206,78 +211,111 @@ function Day1Page() {
 
   return (
     <div className="relative w-full h-full bg-[#FCF9F2] text-[#28382E] p-3 sm:p-5 flex flex-col justify-between border-2 border-[#C3A56B]/40 rounded-r-2xl shadow-[0_16px_40px_rgba(44,62,52,0.22)] overflow-y-auto select-none">
-      <div className="absolute inset-1.5 border border-[#C3A56B]/25 rounded-xl pointer-events-none" />
+      {/* Paper texture overlay */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-25"
+        style={{
+          backgroundImage: 'radial-gradient(circle at 50% 50%, rgba(195,165,107,0.08) 0%, transparent 80%)',
+          backgroundSize: '100% 100%'
+        }}
+      />
+      {/* Fine Double Gold Border Inset */}
+      <div className="absolute inset-1.5 sm:inset-2 border border-[#C3A56B]/30 rounded-xl pointer-events-none" />
+      <div className="absolute inset-2.5 sm:inset-3 border border-[#C3A56B]/15 rounded-lg pointer-events-none" />
 
-      {/* Page Header */}
-      <div className="relative z-10 text-center pt-0.5 pb-1 border-b border-[#C3A56B]/25">
-        <span className="font-cormorant uppercase text-[9px] sm:text-[10px] tracking-[0.25em] text-[#657968] font-semibold">
-          Day 1 Itinerary
-        </span>
-        <h3 className="font-cormorant text-xl sm:text-2xl font-bold text-[#28382E] tracking-tight">
-          DAY 1 — JASHN
-        </h3>
-        <p className="font-cormorant text-[10px] sm:text-xs text-[#A78343] tracking-[0.16em] uppercase font-semibold">
-          Sunday, 14 February 2027
-        </p>
+      {/* Corner Botanical Sprigs */}
+      <div className="absolute top-2 right-2 pointer-events-none opacity-25 transform rotate-12 scale-65">
+        <BotanicalCornerSprig className="w-10 h-10 text-[#C3A56B]" />
+      </div>
+      <div className="absolute bottom-2 left-2 pointer-events-none opacity-25 transform -rotate-[165deg] scale-65">
+        <BotanicalCornerSprig className="w-10 h-10 text-[#C3A56B]" />
       </div>
 
-      {/* Events List */}
-      <div className="relative z-10 space-y-2 my-auto py-1">
-        {day1Events.map((evt) => (
-          <div
-            key={evt.id}
-            className="p-2 sm:p-2.5 rounded-xl bg-[#F4EEE2] border border-[#C3A56B]/30 hover:border-[#C3A56B]/50 transition-all text-left shadow-2xs"
-          >
-            <div className="flex items-center justify-between gap-1 mb-0.5">
-              <span className="font-cormorant text-[12.5px] sm:text-[14.5px] font-bold text-[#28382E] leading-tight">
-                {evt.title}
-              </span>
-              <div className="flex items-center gap-1 text-[9px] sm:text-[10px] font-sans font-medium text-[#28382E] bg-[#C3A56B]/20 px-1.5 py-0.5 rounded-full shrink-0">
-                <Clock className="w-2.5 h-2.5 text-[#8C6226]" />
-                <span>{evt.time}</span>
-              </div>
+      {/* Page Header — Luxury Editorial Styling */}
+      <div className="relative z-10 text-center pt-0.5 pb-1">
+        <span className="font-cormorant uppercase text-[8.5px] sm:text-[9.5px] tracking-[0.28em] text-[#8C6226] font-semibold block">
+          CHAPTER I • 14TH FEBRUARY 2027
+        </span>
+        <h3 className="font-cormorant text-[1.35rem] sm:text-2xl font-bold text-[#28382E] tracking-tight mt-0.5 leading-tight">
+          DAY 1 — JASHN
+        </h3>
+        <p className="font-devanagari text-[10px] sm:text-[11px] text-[#A78343] font-semibold mt-0.5">
+          ॥ श्री गणेशाय नमः ॥
+        </p>
+
+        {/* Delicate Diamond Divider */}
+        <div className="flex items-center justify-center gap-2 my-1 select-none">
+          <div className="w-8 sm:w-12 h-[0.75px] bg-[#C3A56B]/40" />
+          <span className="text-[#C3A56B] text-[9px]">✧</span>
+          <div className="w-8 sm:w-12 h-[0.75px] bg-[#C3A56B]/40" />
+        </div>
+      </div>
+
+      {/* Events Editorial Stack — Clean, Centered & Balanced */}
+      <div className="relative z-10 space-y-2.5 my-auto py-0.5 px-1 sm:px-2">
+        {day1Events.map((evt, idx) => (
+          <div key={evt.id} className="text-center group">
+            {/* Time & Venue Capsule Badge */}
+            <div className="inline-flex items-center justify-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EAE2D3]/60 border border-[#C3A56B]/30 text-[8.5px] sm:text-[9.5px] font-cormorant uppercase tracking-[0.16em] text-[#657968] font-semibold mb-0.5">
+              <Clock className="w-2.5 h-2.5 text-[#8C6226] shrink-0" />
+              <span>{evt.time}</span>
+              <span className="text-[#C3A56B]">•</span>
+              <MapPin className="w-2.5 h-2.5 text-[#41584C] shrink-0" />
+              <span>{evt.venue}</span>
             </div>
 
-            <p className="font-cormorant text-[10.5px] sm:text-[11.5px] text-[#55695A] leading-tight mb-1">
-              {evt.subtitle}
+            {/* Event Title */}
+            <h4 className="font-cormorant text-[13.5px] sm:text-[15.5px] font-bold text-[#28382E] tracking-tight leading-snug">
+              {evt.title}
+            </h4>
+
+            {/* Tagline / Poetry if available */}
+            {evt.tagline && (
+              <p className="font-devanagari text-[9.5px] sm:text-[10.5px] text-[#A78343] italic font-medium mt-0.5 leading-tight">
+                {evt.tagline}
+              </p>
+            )}
+
+            {/* Description */}
+            <p className="font-cormorant text-[10px] sm:text-[11px] text-[#55695A] leading-tight max-w-sm mx-auto mt-0.5">
+              {evt.desc}
             </p>
 
-            <div className="flex flex-wrap items-center justify-between gap-1 text-[9px] sm:text-[9.5px] text-[#55695A] pt-1 border-t border-[#C3A56B]/20">
-              <span className="font-medium flex items-center gap-0.5">
-                <MapPin className="w-2.5 h-2.5 text-[#41584C]" />
-                {evt.venue}
-              </span>
-
-              <div className="flex items-center gap-2">
-                {evt.isHaldi && (
-                  <button
-                    type="button"
-                    onClick={triggerHaldiSplash}
-                    className="text-[#996C25] hover:text-[#6E491A] font-semibold text-[9px] flex items-center gap-0.5 cursor-pointer underline"
-                  >
-                    <Sparkles className="w-2.5 h-2.5" />
-                    Haldi Splash
-                  </button>
-                )}
-                <a
-                  href={createGoogleCalendarUrl(evt)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#28382E] hover:text-[#18231B] font-semibold flex items-center gap-0.5"
+            {/* Action Links */}
+            <div className="flex items-center justify-center gap-2 mt-1">
+              {evt.isHaldi && (
+                <button
+                  type="button"
+                  onClick={triggerHaldiSplash}
+                  className="px-2 py-0.5 rounded-full bg-[#C3A56B]/15 border border-[#C3A56B]/40 text-[#8C6226] hover:bg-[#C3A56B]/25 text-[8.5px] sm:text-[9px] font-cormorant font-bold uppercase tracking-wider flex items-center gap-1 cursor-pointer transition-all"
                 >
-                  <CalendarPlus className="w-2.5 h-2.5 text-[#996C25]" />
-                  Add Cal
-                </a>
-              </div>
+                  <Sparkles className="w-2.5 h-2.5 text-[#A78343]" />
+                  <span>Haldi Splash ✧</span>
+                </button>
+              )}
+              <a
+                href={createGoogleCalendarUrl(evt)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-2.5 py-0.5 rounded-full bg-[#28382E]/5 border border-[#28382E]/15 text-[#28382E] hover:bg-[#28382E]/10 text-[8.5px] sm:text-[9px] font-cormorant font-semibold uppercase tracking-wider flex items-center gap-1 transition-all"
+              >
+                <CalendarPlus className="w-2.5 h-2.5 text-[#8C6226]" />
+                <span>Add to Calendar</span>
+              </a>
             </div>
+
+            {/* Hairline Divider between events */}
+            {idx < day1Events.length - 1 && (
+              <div className="w-16 sm:w-24 h-[0.5px] bg-[#C3A56B]/30 mx-auto mt-2" />
+            )}
           </div>
         ))}
       </div>
 
       {/* Page Footer */}
       <div className="relative z-10 text-center pt-1 border-t border-[#C3A56B]/20">
-        <span className="font-cormorant italic text-[9.5px] sm:text-[10.5px] text-[#657968]">
-          Dress Code: Festive Grace &amp; Evening Shimmer
+        <span className="font-cormorant italic text-[9px] sm:text-[10px] text-[#657968]">
+          Dress Code: Festive Grace for Haldi • Evening Glamour for Sangeet
         </span>
       </div>
     </div>
@@ -285,103 +323,146 @@ function Day1Page() {
 }
 
 /**
- * Day 2 Page: The Wedding (15 February 2027)
+ * Day 2 Page: The Royal Wedding (15 February 2027)
+ * Authentic luxury stationery editorial layout.
  */
 function Day2Page() {
   const day2Events = [
     {
-      id: 'the-royal-wedding',
-      title: 'The Royal Wedding (Shubh Vivah)',
-      time: '9:00 AM Onwards',
-      venue: 'The Deck – Lake side',
-      subtitle: 'Barat Prasthan at 9:00 AM • Varmala & Vedic Phere at 10:00 AM.',
+      id: 'barat-prasthan',
+      time: '9:00 AM',
+      venue: 'Hotel The Karan → The Waterstone',
+      title: 'Barat Prasthan',
+      tagline: '॥ बारात प्रस्थान ॥',
+      desc: 'Royal groom procession with traditional dhol beats and joyous celebrations.',
       calStart: '20270215T033000Z',
-      calEnd: '20270215T083000Z'
+      calEnd: '20270215T043000Z'
+    },
+    {
+      id: 'varmala-phere',
+      time: '10:00 AM',
+      venue: 'The Deck – Lake Side',
+      title: 'Varmala & Vedic Phere',
+      tagline: '॥ वरमाला एवं पवित्र फेरे ॥',
+      desc: 'Sacred wedding ceremonies by the water’s edge, followed by the eternal seven vows.',
+      calStart: '20270215T043000Z',
+      calEnd: '20270215T073000Z'
     },
     {
       id: 'sajan-goth',
-      title: 'Sajan Goth – The Rajbhog Lunch',
-      time: 'Post Varmala & Phere',
+      time: '1:00 PM Onwards',
       venue: 'The Hut – Garden Estate',
-      subtitle: 'A celebratory sit-down traditional banquet to cherish family togetherness.',
+      title: 'Sajan Goth — Rajbhog Lunch',
+      tagline: '॥ साजन गोठ — स्नेह भोज ॥',
+      desc: 'Celebratory royal banquet welcoming family and honoring our cherished guests.',
       calStart: '20270215T073000Z',
-      calEnd: '20270215T110000Z'
+      calEnd: '20270215T103000Z'
     }
   ];
 
   return (
     <div className="relative w-full h-full bg-[#FCF9F2] text-[#28382E] p-3 sm:p-5 flex flex-col justify-between border-2 border-[#C3A56B]/40 rounded-r-2xl shadow-[0_16px_40px_rgba(44,62,52,0.22)] overflow-y-auto select-none">
-      <div className="absolute inset-1.5 border border-[#C3A56B]/25 rounded-xl pointer-events-none" />
+      {/* Paper texture overlay */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-25"
+        style={{
+          backgroundImage: 'radial-gradient(circle at 50% 50%, rgba(195,165,107,0.08) 0%, transparent 80%)',
+          backgroundSize: '100% 100%'
+        }}
+      />
+      {/* Fine Double Gold Border Inset */}
+      <div className="absolute inset-1.5 sm:inset-2 border border-[#C3A56B]/30 rounded-xl pointer-events-none" />
+      <div className="absolute inset-2.5 sm:inset-3 border border-[#C3A56B]/15 rounded-lg pointer-events-none" />
 
-      {/* Page Header */}
-      <div className="relative z-10 text-center pt-0.5 pb-1 border-b border-[#C3A56B]/25">
-        <span className="font-cormorant uppercase text-[9px] sm:text-[10px] tracking-[0.25em] text-[#657968] font-semibold">
-          Day 2 Itinerary
-        </span>
-        <h3 className="font-cormorant text-xl sm:text-2xl font-bold text-[#28382E] tracking-tight">
-          DAY 2 — THE WEDDING
-        </h3>
-        <p className="font-cormorant text-[10px] sm:text-xs text-[#A78343] tracking-[0.16em] uppercase font-semibold">
-          Monday, 15 February 2027
-        </p>
-        <p className="font-devanagari text-[10.5px] sm:text-xs text-[#A78343] mt-0.5">
-          ॥ वरमाला एवं पवित्र फेरे ॥
-        </p>
+      {/* Corner Botanical Sprigs */}
+      <div className="absolute top-2 right-2 pointer-events-none opacity-25 transform rotate-12 scale-65">
+        <BotanicalCornerSprig className="w-10 h-10 text-[#C3A56B]" />
+      </div>
+      <div className="absolute bottom-2 left-2 pointer-events-none opacity-25 transform -rotate-[165deg] scale-65">
+        <BotanicalCornerSprig className="w-10 h-10 text-[#C3A56B]" />
       </div>
 
-      {/* Events List */}
-      <div className="relative z-10 space-y-2.5 my-auto py-1">
-        {day2Events.map((evt) => (
-          <div
-            key={evt.id}
-            className="p-2 sm:p-2.5 rounded-xl bg-[#F4EEE2] border border-[#C3A56B]/30 hover:border-[#C3A56B]/50 transition-all text-left shadow-2xs"
-          >
-            <div className="flex items-center justify-between gap-1 mb-0.5">
-              <span className="font-cormorant text-[13px] sm:text-base font-bold text-[#28382E] leading-tight">
-                {evt.title}
-              </span>
-              <div className="flex items-center gap-1 text-[9px] sm:text-[10px] font-sans font-medium text-[#28382E] bg-[#C3A56B]/20 px-1.5 py-0.5 rounded-full shrink-0">
-                <Clock className="w-2.5 h-2.5 text-[#8C6226]" />
-                <span>{evt.time}</span>
-              </div>
+      {/* Page Header */}
+      <div className="relative z-10 text-center pt-0.5 pb-1">
+        <span className="font-cormorant uppercase text-[8.5px] sm:text-[9.5px] tracking-[0.28em] text-[#8C6226] font-semibold block">
+          CHAPTER II • 15TH FEBRUARY 2027
+        </span>
+        <h3 className="font-cormorant text-[1.35rem] sm:text-2xl font-bold text-[#28382E] tracking-tight mt-0.5 leading-tight">
+          DAY 2 — THE WEDDING
+        </h3>
+        <p className="font-devanagari text-[10px] sm:text-[11px] text-[#A78343] font-semibold mt-0.5">
+          ॥ शुभविवाह एवं पाणिग्रहण संस्कार ॥
+        </p>
+
+        {/* Delicate Diamond Divider */}
+        <div className="flex items-center justify-center gap-2 my-1 select-none">
+          <div className="w-8 sm:w-12 h-[0.75px] bg-[#C3A56B]/40" />
+          <span className="text-[#C3A56B] text-[9px]">✧</span>
+          <div className="w-8 sm:w-12 h-[0.75px] bg-[#C3A56B]/40" />
+        </div>
+      </div>
+
+      {/* Events Stack */}
+      <div className="relative z-10 space-y-2.5 my-auto py-0.5 px-1 sm:px-2">
+        {day2Events.map((evt, idx) => (
+          <div key={evt.id} className="text-center group">
+            {/* Time & Venue Capsule Badge */}
+            <div className="inline-flex items-center justify-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EAE2D3]/60 border border-[#C3A56B]/30 text-[8.5px] sm:text-[9.5px] font-cormorant uppercase tracking-[0.16em] text-[#657968] font-semibold mb-0.5">
+              <Clock className="w-2.5 h-2.5 text-[#8C6226] shrink-0" />
+              <span>{evt.time}</span>
+              <span className="text-[#C3A56B]">•</span>
+              <MapPin className="w-2.5 h-2.5 text-[#41584C] shrink-0" />
+              <span>{evt.venue}</span>
             </div>
 
-            <p className="font-cormorant text-[10.5px] sm:text-xs text-[#55695A] leading-relaxed mb-1">
-              {evt.subtitle}
+            {/* Event Title */}
+            <h4 className="font-cormorant text-[13.5px] sm:text-[15.5px] font-bold text-[#28382E] tracking-tight leading-snug">
+              {evt.title}
+            </h4>
+
+            {/* Tagline */}
+            {evt.tagline && (
+              <p className="font-devanagari text-[9.5px] sm:text-[10.5px] text-[#A78343] font-medium mt-0.5 leading-tight">
+                {evt.tagline}
+              </p>
+            )}
+
+            {/* Description */}
+            <p className="font-cormorant text-[10px] sm:text-[11px] text-[#55695A] leading-tight max-w-sm mx-auto mt-0.5">
+              {evt.desc}
             </p>
 
-            <div className="flex flex-wrap items-center justify-between gap-1 text-[9px] sm:text-[9.5px] text-[#55695A] pt-1 border-t border-[#C3A56B]/20">
-              <span className="font-medium flex items-center gap-0.5">
-                <MapPin className="w-2.5 h-2.5 text-[#41584C]" />
-                {evt.venue}
-              </span>
-
-              <div className="flex items-center gap-2">
-                <a
-                  href={createGoogleCalendarUrl(evt)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#28382E] hover:text-[#18231B] font-semibold flex items-center gap-0.5"
-                >
-                  <CalendarPlus className="w-2.5 h-2.5 text-[#996C25]" />
-                  Add Cal
-                </a>
-                <button
-                  type="button"
-                  onClick={() => downloadIcs(evt)}
-                  className="text-[#996C25] hover:text-[#6E491A] font-semibold text-[9px] cursor-pointer"
-                >
-                  .ics
-                </button>
-              </div>
+            {/* Action Links */}
+            <div className="flex items-center justify-center gap-2 mt-1">
+              <a
+                href={createGoogleCalendarUrl(evt)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-2.5 py-0.5 rounded-full bg-[#28382E]/5 border border-[#28382E]/15 text-[#28382E] hover:bg-[#28382E]/10 text-[8.5px] sm:text-[9px] font-cormorant font-semibold uppercase tracking-wider flex items-center gap-1 transition-all"
+              >
+                <CalendarPlus className="w-2.5 h-2.5 text-[#8C6226]" />
+                <span>Add to Calendar</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => downloadIcs(evt)}
+                className="px-2 py-0.5 rounded-full bg-white/70 border border-[#C3A56B]/35 text-[#8C6226] hover:bg-[#F4EEE2] text-[8.5px] sm:text-[9px] font-cormorant font-semibold uppercase tracking-wider cursor-pointer transition-all"
+              >
+                .ics
+              </button>
             </div>
+
+            {/* Hairline Divider */}
+            {idx < day2Events.length - 1 && (
+              <div className="w-16 sm:w-24 h-[0.5px] bg-[#C3A56B]/30 mx-auto mt-2" />
+            )}
           </div>
         ))}
       </div>
 
       {/* Page Footer */}
       <div className="relative z-10 text-center pt-1 border-t border-[#C3A56B]/20">
-        <span className="font-cormorant italic text-[9.5px] sm:text-[10.5px] text-[#657968]">
+        <span className="font-cormorant italic text-[9px] sm:text-[10px] text-[#657968]">
           Attire: Regal Pastels, Sherwanis &amp; Silk Lehengas
         </span>
       </div>
@@ -391,10 +472,11 @@ function Day2Page() {
 
 /**
  * Primary Venue Page: The Waterstone Resort
+ * High-end editorial stationery style.
  */
 function PrimaryVenuePage() {
   const [copied, setCopied] = useState(false);
-  const address = 'Nagpur Road, Chhindwara, Madhya Pradesh, 480001, India';
+  const address = 'Nagpur Road, Chhindwara, Madhya Pradesh 480001, India';
   const directionsUrl =
     'https://www.google.com/maps/dir/?api=1&destination=The+Waterstone+Resort+Nagpur+Road+Chhindwara+Madhya+Pradesh+480001';
 
@@ -406,85 +488,124 @@ function PrimaryVenuePage() {
 
   return (
     <div className="relative w-full h-full bg-[#FCF9F2] text-[#28382E] p-3 sm:p-5 flex flex-col justify-between border-2 border-[#C3A56B]/40 rounded-r-2xl shadow-[0_16px_40px_rgba(44,62,52,0.22)] overflow-y-auto select-none">
-      <div className="absolute inset-1.5 border border-[#C3A56B]/25 rounded-xl pointer-events-none" />
+      {/* Paper texture overlay */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-25"
+        style={{
+          backgroundImage: 'radial-gradient(circle at 50% 50%, rgba(195,165,107,0.08) 0%, transparent 80%)',
+          backgroundSize: '100% 100%'
+        }}
+      />
+      {/* Fine Double Gold Border Inset */}
+      <div className="absolute inset-1.5 sm:inset-2 border border-[#C3A56B]/30 rounded-xl pointer-events-none" />
+      <div className="absolute inset-2.5 sm:inset-3 border border-[#C3A56B]/15 rounded-lg pointer-events-none" />
 
-      {/* Header */}
-      <div className="relative z-10 text-center pt-0.5 pb-1 border-b border-[#C3A56B]/25">
-        <span className="font-cormorant uppercase text-[9px] sm:text-[10px] tracking-[0.25em] text-[#657968] font-semibold">
-          Primary Venue
-        </span>
-        <h3 className="font-cormorant text-xl sm:text-2xl font-bold text-[#28382E] tracking-tight">
-          THE WATERSTONE RESORT
-        </h3>
-        <p className="font-cormorant text-[10px] sm:text-[11px] text-[#A78343] tracking-[0.16em] uppercase font-semibold">
-          Chhindwara, Madhya Pradesh
-        </p>
+      {/* Corner Botanical Sprigs */}
+      <div className="absolute top-2 right-2 pointer-events-none opacity-25 transform rotate-12 scale-65">
+        <BotanicalCornerSprig className="w-10 h-10 text-[#C3A56B]" />
+      </div>
+      <div className="absolute bottom-2 left-2 pointer-events-none opacity-25 transform -rotate-[165deg] scale-65">
+        <BotanicalCornerSprig className="w-10 h-10 text-[#C3A56B]" />
       </div>
 
-      {/* Venue Visual Card & Address */}
-      <div className="relative z-10 space-y-2 my-auto py-1">
-        <div className="p-2 sm:p-3 rounded-xl bg-[#F4EEE2] border border-[#C3A56B]/30 text-left">
-          <div className="flex items-start gap-1.5 mb-1">
-            <MapPin className="w-3.5 h-3.5 text-[#41584C] shrink-0 mt-0.5" />
-            <div>
-              <strong className="font-cormorant text-xs sm:text-sm font-bold text-[#28382E] block">
-                The Waterstone Resort
-              </strong>
-              <p className="font-cormorant text-[10.5px] sm:text-xs text-[#55695A] leading-snug mt-0.5">
-                {address}
-              </p>
-            </div>
-          </div>
+      {/* Page Header */}
+      <div className="relative z-10 text-center pt-0.5 pb-1">
+        <span className="font-cormorant uppercase text-[8.5px] sm:text-[9.5px] tracking-[0.28em] text-[#8C6226] font-semibold block">
+          PRIMARY WEDDING VENUE
+        </span>
+        <h3 className="font-cormorant text-[1.35rem] sm:text-2xl font-bold text-[#28382E] tracking-tight mt-0.5 leading-tight">
+          THE WATERSTONE RESORT
+        </h3>
+        <p className="font-cormorant text-[9.5px] sm:text-[10.5px] text-[#A78343] uppercase tracking-[0.18em] font-semibold mt-0.5">
+          Chhindwara, Madhya Pradesh
+        </p>
 
-          {/* Sub-Venues Tags */}
-          <div className="flex flex-wrap gap-1 my-1.5">
-            <span className="px-1.5 py-0.5 rounded-full bg-[#FCF9F2] border border-[#C3A56B]/35 text-[9px] font-cormorant font-semibold text-[#28382E]">
-              The Deck – Lake Side
-            </span>
-            <span className="px-1.5 py-0.5 rounded-full bg-[#FCF9F2] border border-[#C3A56B]/35 text-[9px] font-cormorant font-semibold text-[#28382E]">
-              The Pool Side – Courtyard
-            </span>
-            <span className="px-1.5 py-0.5 rounded-full bg-[#FCF9F2] border border-[#C3A56B]/35 text-[9px] font-cormorant font-semibold text-[#28382E]">
-              The Hut – Garden Estate
-            </span>
-          </div>
-
-          {/* Action Buttons */}
-          <div className="flex items-center gap-1.5 pt-1.5 border-t border-[#C3A56B]/20">
-            <a
-              href={directionsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 py-1 px-2.5 rounded-lg bg-[#28382E] text-[#FDFBF7] text-[10px] font-cormorant uppercase tracking-[0.14em] font-semibold hover:bg-[#18231B] transition-all flex items-center justify-center gap-1 shadow-2xs"
-            >
-              <Compass className="w-3 h-3 text-[#C3A56B]" />
-              <span>Get Directions</span>
-            </a>
-            <button
-              type="button"
-              onClick={copyAddress}
-              className="py-1 px-2 rounded-lg bg-[#FCF9F2] border border-[#C3A56B]/45 text-[#28382E] text-[10px] font-cormorant uppercase tracking-[0.12em] font-semibold hover:bg-[#EAE2D3] transition-all flex items-center justify-center gap-1 cursor-pointer"
-            >
-              {copied ? (
-                <>
-                  <Check className="w-3 h-3 text-[#41584C]" />
-                  <span>Copied</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3 h-3 text-[#996C25]" />
-                  <span>Copy</span>
-                </>
-              )}
-            </button>
-          </div>
+        {/* Delicate Diamond Divider */}
+        <div className="flex items-center justify-center gap-2 my-1 select-none">
+          <div className="w-8 sm:w-12 h-[0.75px] bg-[#C3A56B]/40" />
+          <span className="text-[#C3A56B] text-[9px]">✧</span>
+          <div className="w-8 sm:w-12 h-[0.75px] bg-[#C3A56B]/40" />
         </div>
       </div>
 
-      {/* Footer */}
+      {/* Editorial Venue Content */}
+      <div className="relative z-10 space-y-2.5 my-auto py-1 px-1 sm:px-2 text-center">
+        <p className="font-cormorant text-[11px] sm:text-[12px] text-[#55695A] leading-relaxed max-w-sm mx-auto">
+          A serene lakeside sanctuary hosting all auspicious celebrations — from the vibrant Haldi carnival to the sacred Vedic nuptials.
+        </p>
+
+        {/* Celebration Zones */}
+        <div className="space-y-1.5 py-1">
+          <div className="inline-block px-3 py-1 rounded-xl bg-[#EAE2D3]/50 border border-[#C3A56B]/30 max-w-xs text-center">
+            <span className="font-cormorant text-[11px] sm:text-xs font-bold text-[#28382E] block">
+              The Deck – Lake Side
+            </span>
+            <span className="font-cormorant text-[9.5px] sm:text-[10px] text-[#657968]">
+              Nuptial Mandap &amp; Sacred Vedic Phere
+            </span>
+          </div>
+
+          <div className="flex items-center justify-center gap-2">
+            <div className="px-2.5 py-1 rounded-xl bg-[#EAE2D3]/50 border border-[#C3A56B]/30 text-center">
+              <span className="font-cormorant text-[10.5px] sm:text-[11px] font-bold text-[#28382E] block">
+                The Pool Side
+              </span>
+              <span className="font-cormorant text-[9px] text-[#657968]">
+                Rangrez Haldi Carnival
+              </span>
+            </div>
+            <div className="px-2.5 py-1 rounded-xl bg-[#EAE2D3]/50 border border-[#C3A56B]/30 text-center">
+              <span className="font-cormorant text-[10.5px] sm:text-[11px] font-bold text-[#28382E] block">
+                The Garden Estate
+              </span>
+              <span className="font-cormorant text-[9px] text-[#657968]">
+                Sangeet &amp; Sajan Goth
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Address Badge */}
+        <div className="flex items-center justify-center gap-1.5 text-[9.5px] sm:text-[10.5px] font-cormorant text-[#55695A] max-w-xs mx-auto">
+          <MapPin className="w-3 h-3 text-[#41584C] shrink-0" />
+          <span>{address}</span>
+        </div>
+
+        {/* Action Buttons */}
+        <div className="flex items-center justify-center gap-2 pt-1">
+          <a
+            href={directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-4 py-1.5 rounded-full bg-[#28382E] text-[#FDFBF7] text-[10px] font-cormorant uppercase tracking-[0.16em] font-semibold hover:bg-[#18231B] transition-all flex items-center justify-center gap-1.5 shadow-2xs"
+          >
+            <Compass className="w-3 h-3 text-[#C3A56B]" />
+            <span>Get Directions</span>
+          </a>
+          <button
+            type="button"
+            onClick={copyAddress}
+            className="px-3 py-1.5 rounded-full bg-white/80 border border-[#C3A56B]/45 text-[#28382E] text-[10px] font-cormorant uppercase tracking-[0.14em] font-semibold hover:bg-[#EAE2D3] transition-all flex items-center justify-center gap-1 cursor-pointer"
+          >
+            {copied ? (
+              <>
+                <Check className="w-3 h-3 text-[#41584C]" />
+                <span>Copied</span>
+              </>
+            ) : (
+              <>
+                <Copy className="w-3 h-3 text-[#8C6226]" />
+                <span>Copy Address</span>
+              </>
+            )}
+          </button>
+        </div>
+      </div>
+
+      {/* Page Footer */}
       <div className="relative z-10 text-center pt-1 border-t border-[#C3A56B]/20">
-        <span className="font-cormorant italic text-[9.5px] sm:text-[10.5px] text-[#657968]">
-          Main celebration hub for Haldi, Sangeet, Vedic Phere &amp; Rajbhog Lunch
+        <span className="font-cormorant italic text-[9px] sm:text-[10px] text-[#657968]">
+          Main Celebration Sanctuary • Valet &amp; Guest Assistance Available
         </span>
       </div>
     </div>
@@ -493,10 +614,11 @@ function PrimaryVenuePage() {
 
 /**
  * Secondary Venue Page: Hotel The Karan
+ * High-end editorial stationery style.
  */
 function SecondaryVenuePage() {
   const [copied, setCopied] = useState(false);
-  const address = 'Gram Sarra, Nagpur Road, Chandangaon, Chhindwara, Madhya Pradesh 480001, India';
+  const address = 'Gram Sarra, Nagpur Road, Chandangaon, Chhindwara, Madhya Pradesh 480001';
   const directionsUrl = 'https://maps.app.goo.gl/bHtM2vUZE9Qa84XY6';
 
   const copyAddress = () => {
@@ -507,76 +629,114 @@ function SecondaryVenuePage() {
 
   return (
     <div className="relative w-full h-full bg-[#FCF9F2] text-[#28382E] p-3 sm:p-5 flex flex-col justify-between border-2 border-[#C3A56B]/40 rounded-r-2xl shadow-[0_16px_40px_rgba(44,62,52,0.22)] overflow-y-auto select-none">
-      <div className="absolute inset-1.5 border border-[#C3A56B]/25 rounded-xl pointer-events-none" />
+      {/* Paper texture overlay */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-25"
+        style={{
+          backgroundImage: 'radial-gradient(circle at 50% 50%, rgba(195,165,107,0.08) 0%, transparent 80%)',
+          backgroundSize: '100% 100%'
+        }}
+      />
+      {/* Fine Double Gold Border Inset */}
+      <div className="absolute inset-1.5 sm:inset-2 border border-[#C3A56B]/30 rounded-xl pointer-events-none" />
+      <div className="absolute inset-2.5 sm:inset-3 border border-[#C3A56B]/15 rounded-lg pointer-events-none" />
 
-      {/* Header */}
-      <div className="relative z-10 text-center pt-0.5 pb-1 border-b border-[#C3A56B]/25">
-        <span className="font-cormorant uppercase text-[9px] sm:text-[10px] tracking-[0.25em] text-[#657968] font-semibold">
-          Secondary Venue
-        </span>
-        <h3 className="font-cormorant text-xl sm:text-2xl font-bold text-[#28382E] tracking-tight">
-          HOTEL THE KARAN
-        </h3>
-        <p className="font-cormorant text-[10px] sm:text-[11px] text-[#A78343] tracking-[0.16em] uppercase font-semibold">
-          Chandangaon, Chhindwara
-        </p>
+      {/* Corner Botanical Sprigs */}
+      <div className="absolute top-2 right-2 pointer-events-none opacity-25 transform rotate-12 scale-65">
+        <BotanicalCornerSprig className="w-10 h-10 text-[#C3A56B]" />
+      </div>
+      <div className="absolute bottom-2 left-2 pointer-events-none opacity-25 transform -rotate-[165deg] scale-65">
+        <BotanicalCornerSprig className="w-10 h-10 text-[#C3A56B]" />
       </div>
 
-      {/* Venue Visual Card & Address */}
-      <div className="relative z-10 space-y-2 my-auto py-1">
-        <div className="p-2 sm:p-3 rounded-xl bg-[#F4EEE2] border border-[#C3A56B]/30 text-left">
-          <div className="flex items-start gap-1.5 mb-1">
-            <MapPin className="w-3.5 h-3.5 text-[#41584C] shrink-0 mt-0.5" />
-            <div>
-              <strong className="font-cormorant text-xs sm:text-sm font-bold text-[#28382E] block">
-                Hotel The Karan
-              </strong>
-              <p className="font-cormorant text-[10.5px] sm:text-xs text-[#55695A] leading-snug mt-0.5">
-                {address}
-              </p>
-            </div>
-          </div>
+      {/* Page Header */}
+      <div className="relative z-10 text-center pt-0.5 pb-1">
+        <span className="font-cormorant uppercase text-[8.5px] sm:text-[9.5px] tracking-[0.28em] text-[#8C6226] font-semibold block">
+          GUEST HOSPITALITY &amp; RETREAT
+        </span>
+        <h3 className="font-cormorant text-[1.35rem] sm:text-2xl font-bold text-[#28382E] tracking-tight mt-0.5 leading-tight">
+          HOTEL THE KARAN
+        </h3>
+        <p className="font-cormorant text-[9.5px] sm:text-[10.5px] text-[#A78343] uppercase tracking-[0.18em] font-semibold mt-0.5">
+          Chandangaon, Chhindwara
+        </p>
 
-          <p className="font-cormorant text-[10.5px] sm:text-xs text-[#55695A] leading-relaxed my-1.5">
-            Comfortable luxury guest stay and welcoming accommodation for family and esteemed attendees.
-          </p>
-
-          {/* Action Buttons */}
-          <div className="flex items-center gap-1.5 pt-1.5 border-t border-[#C3A56B]/20">
-            <a
-              href={directionsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 py-1 px-2.5 rounded-lg bg-[#28382E] text-[#FDFBF7] text-[10px] font-cormorant uppercase tracking-[0.14em] font-semibold hover:bg-[#18231B] transition-all flex items-center justify-center gap-1 shadow-2xs"
-            >
-              <Compass className="w-3 h-3 text-[#C3A56B]" />
-              <span>Get Directions</span>
-            </a>
-            <button
-              type="button"
-              onClick={copyAddress}
-              className="py-1 px-2 rounded-lg bg-[#FCF9F2] border border-[#C3A56B]/45 text-[#28382E] text-[10px] font-cormorant uppercase tracking-[0.12em] font-semibold hover:bg-[#EAE2D3] transition-all flex items-center justify-center gap-1 cursor-pointer"
-            >
-              {copied ? (
-                <>
-                  <Check className="w-3 h-3 text-[#41584C]" />
-                  <span>Copied</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3 h-3 text-[#996C25]" />
-                  <span>Copy</span>
-                </>
-              )}
-            </button>
-          </div>
+        {/* Delicate Diamond Divider */}
+        <div className="flex items-center justify-center gap-2 my-1 select-none">
+          <div className="w-8 sm:w-12 h-[0.75px] bg-[#C3A56B]/40" />
+          <span className="text-[#C3A56B] text-[9px]">✧</span>
+          <div className="w-8 sm:w-12 h-[0.75px] bg-[#C3A56B]/40" />
         </div>
       </div>
 
-      {/* Footer */}
+      {/* Editorial Hospitality Content */}
+      <div className="relative z-10 space-y-2.5 my-auto py-1 px-1 sm:px-2 text-center">
+        <p className="font-cormorant text-[11px] sm:text-[12px] text-[#55695A] leading-relaxed max-w-sm mx-auto">
+          Dedicated luxury guest suites and welcoming accommodations for esteemed family and out-of-town attendees.
+        </p>
+
+        {/* Hospitality Features */}
+        <div className="space-y-1.5 py-1">
+          <div className="px-3 py-1 rounded-xl bg-[#EAE2D3]/50 border border-[#C3A56B]/30 max-w-xs mx-auto text-center">
+            <span className="font-cormorant text-[11px] sm:text-xs font-bold text-[#28382E] block">
+              Guest Reception &amp; Welcome Concierge
+            </span>
+            <span className="font-cormorant text-[9.5px] text-[#657968]">
+              Check-in desk, refreshments &amp; luggage assistance
+            </span>
+          </div>
+
+          <div className="px-3 py-1 rounded-xl bg-[#EAE2D3]/50 border border-[#C3A56B]/30 max-w-xs mx-auto text-center">
+            <span className="font-cormorant text-[11px] sm:text-xs font-bold text-[#28382E] block">
+              Scheduled Event Shuttles
+            </span>
+            <span className="font-cormorant text-[9.5px] text-[#657968]">
+              Seamless transfers to &amp; from The Waterstone Resort
+            </span>
+          </div>
+        </div>
+
+        {/* Address Badge */}
+        <div className="flex items-center justify-center gap-1.5 text-[9.5px] sm:text-[10.5px] font-cormorant text-[#55695A] max-w-xs mx-auto">
+          <MapPin className="w-3 h-3 text-[#41584C] shrink-0" />
+          <span>{address}</span>
+        </div>
+
+        {/* Action Buttons */}
+        <div className="flex items-center justify-center gap-2 pt-1">
+          <a
+            href={directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-4 py-1.5 rounded-full bg-[#28382E] text-[#FDFBF7] text-[10px] font-cormorant uppercase tracking-[0.16em] font-semibold hover:bg-[#18231B] transition-all flex items-center justify-center gap-1.5 shadow-2xs"
+          >
+            <Compass className="w-3 h-3 text-[#C3A56B]" />
+            <span>Get Directions</span>
+          </a>
+          <button
+            type="button"
+            onClick={copyAddress}
+            className="px-3 py-1.5 rounded-full bg-white/80 border border-[#C3A56B]/45 text-[#28382E] text-[10px] font-cormorant uppercase tracking-[0.14em] font-semibold hover:bg-[#EAE2D3] transition-all flex items-center justify-center gap-1 cursor-pointer"
+          >
+            {copied ? (
+              <>
+                <Check className="w-3 h-3 text-[#41584C]" />
+                <span>Copied</span>
+              </>
+            ) : (
+              <>
+                <Copy className="w-3 h-3 text-[#8C6226]" />
+                <span>Copy Address</span>
+              </>
+            )}
+          </button>
+        </div>
+      </div>
+
+      {/* Page Footer */}
       <div className="relative z-10 text-center pt-1 border-t border-[#C3A56B]/20">
-        <span className="font-cormorant italic text-[9.5px] sm:text-[10.5px] text-[#657968]">
-          Guest Care &amp; Hospitality Concierge Hub
+        <span className="font-cormorant italic text-[9px] sm:text-[10px] text-[#657968]">
+          Guest Care, Family Hospitality &amp; Concierge Hub
         </span>
       </div>
     </div>
@@ -738,41 +898,46 @@ export default function WeddingBook({
   const scrollProgress = masterScrollProgress || internalScroll;
   const isMaster = Boolean(masterScrollProgress);
 
-  // Cover opening [0.74 -> 0.81] and closing [0.96 -> 0.98]
+  // Dynamic page turn calibrations with generous reading dwell windows:
+  // 1. Cover opening [0.72 -> 0.76], closing [0.975 -> 0.99]
   const coverRotateY = useTransform(
     scrollProgress,
     isMaster
-      ? [0.74, 0.81, 0.96, 0.98]
+      ? [0.72, 0.76, 0.975, 0.99]
       : [0.08, 0.22, 0.96, 1.00],
     prefersReducedMotion ? [0, -180, -180, 0] : [0, -180, -180, 0]
   );
+  const coverZIndex = useTransform(coverRotateY, (deg) => (deg < -90 ? 1 : 40));
 
-  // Page 1 flip [0.85 -> 0.89]
+  // 2. Page 1 flip [0.80 -> 0.84] (Day 1 visible 0.76 -> 0.80)
   const page1RotateY = useTransform(
     scrollProgress,
     isMaster
-      ? [0.85, 0.89]
+      ? [0.80, 0.84]
       : [0.36, 0.48],
     prefersReducedMotion ? [0, -180] : [0, -180]
   );
+  const page1ZIndex = useTransform(page1RotateY, (deg) => (deg < -90 ? 1 : 30));
 
-  // Page 2 flip [0.89 -> 0.93]
+  // 3. Page 2 flip [0.87 -> 0.90] (Day 2 visible 0.84 -> 0.87)
   const page2RotateY = useTransform(
     scrollProgress,
     isMaster
-      ? [0.89, 0.93]
+      ? [0.87, 0.90]
       : [0.62, 0.74],
     prefersReducedMotion ? [0, -180] : [0, -180]
   );
+  const page2ZIndex = useTransform(page2RotateY, (deg) => (deg < -90 ? 1 : 20));
 
-  // Primary Venue flip [0.93 -> 0.96]
+  // 4. Primary Venue flip [0.93 -> 0.955] (Primary Venue visible 0.90 -> 0.93; Secondary Venue visible 0.955 -> 0.975)
   const venue1RotateY = useTransform(
     scrollProgress,
     isMaster
-      ? [0.93, 0.96]
+      ? [0.93, 0.955]
       : [0.84, 0.92],
     prefersReducedMotion ? [0, -180] : [0, -180]
   );
+  const venue1ZIndex = useTransform(venue1RotateY, (deg) => (deg < -90 ? 1 : 10));
 
   return (
     <div
@@ -794,7 +959,7 @@ export default function WeddingBook({
           <BookSpine />
 
           {/* LAYER 4 (BOTTOMMOST SHEET): Secondary Venue (Hotel The Karan) */}
-          <div className="absolute inset-0 z-0">
+          <div className="absolute inset-0 z-[5]">
             <SecondaryVenuePage />
           </div>
 
@@ -804,7 +969,7 @@ export default function WeddingBook({
               transformOrigin: 'left center',
               rotateY: venue1RotateY,
               transformStyle: 'preserve-3d',
-              zIndex: 10
+              zIndex: venue1ZIndex
             }}
             className="absolute inset-0"
           >
@@ -839,7 +1004,7 @@ export default function WeddingBook({
               transformOrigin: 'left center',
               rotateY: page2RotateY,
               transformStyle: 'preserve-3d',
-              zIndex: 20
+              zIndex: page2ZIndex
             }}
             className="absolute inset-0"
           >
@@ -874,7 +1039,7 @@ export default function WeddingBook({
               transformOrigin: 'left center',
               rotateY: page1RotateY,
               transformStyle: 'preserve-3d',
-              zIndex: 30
+              zIndex: page1ZIndex
             }}
             className="absolute inset-0"
           >
@@ -908,7 +1073,7 @@ export default function WeddingBook({
               transformOrigin: 'left center',
               rotateY: coverRotateY,
               transformStyle: 'preserve-3d',
-              zIndex: 40
+              zIndex: coverZIndex
             }}
             className="absolute inset-0"
           >

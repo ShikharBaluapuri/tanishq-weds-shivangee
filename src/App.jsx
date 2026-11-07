@@ -16,9 +16,14 @@ export default function App() {
   const [isCinematicMode, setIsCinematicMode] = useState(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
-      return params.has('cinematic') || params.get('mode') === 'cinematic' || window.location.pathname.startsWith('/cinematic');
+      // Explicit classic view override
+      if (params.get('view') === 'classic' || params.get('mode') === 'classic') {
+        return false;
+      }
+      // Envelope opens directly into Cinematic / Story mode as default primary experience
+      return true;
     }
-    return false;
+    return true;
   });
   const [isRsvpOpen, setIsRsvpOpen] = useState(() => {
     if (typeof window !== 'undefined') {
@@ -29,18 +34,14 @@ export default function App() {
   const [isAdminOpen, setIsAdminOpen] = useState(false);
   const [hasOpenedInvitation, setHasOpenedInvitation] = useState(() => {
     if (typeof window !== 'undefined') {
-      return new URLSearchParams(window.location.search).has('opened');
+      const params = new URLSearchParams(window.location.search);
+      return params.has('opened') || params.get('opened') === 'true';
     }
     return false;
   });
 
-  // Lock body scroll while opening envelope is visible, unlock cleanly when opened or in cinematic mode
+  // Lock body scroll while opening envelope is visible, unlock cleanly when opened
   useEffect(() => {
-    if (isCinematicMode) {
-      document.body.style.overflow = '';
-      document.documentElement.style.overflow = '';
-      return;
-    }
     if (!hasOpenedInvitation) {
       document.body.style.overflow = 'hidden';
       document.documentElement.style.overflow = 'hidden';
@@ -52,7 +53,7 @@ export default function App() {
       document.body.style.overflow = '';
       document.documentElement.style.overflow = '';
     };
-  }, [hasOpenedInvitation, isCinematicMode]);
+  }, [hasOpenedInvitation]);
 
   // Handle instant anchor scrolling on page load
   useEffect(() => {
@@ -85,92 +86,82 @@ export default function App() {
     }
   };
 
-  if (isCinematicMode) {
-    return (
-      <>
-        <CinematicInvitation
-          onOpenRsvp={() => setIsRsvpOpen(true)}
-          onSwitchToClassic={() => {
-            setIsCinematicMode(false);
-            if (typeof window !== 'undefined' && window.history) {
-              window.history.pushState({}, '', window.location.pathname);
-            }
-          }}
-        />
-        <RsvpModal
-          isOpen={isRsvpOpen}
-          onClose={() => setIsRsvpOpen(false)}
-        />
-      </>
-    );
-  }
-
   return (
-    <div className="min-h-screen bg-[#F5F0E5] text-[#343F35] relative font-sans">
-      {/* Dev / Review Pill to Switch to Cinematic View */}
-      <aside className="fixed top-3.5 left-3.5 z-40 hidden sm:block">
-        <button
-          onClick={() => {
-            setIsCinematicMode(true);
-            if (typeof window !== 'undefined' && window.history) {
-              window.history.pushState({}, '', '?mode=cinematic');
-            }
-          }}
-          className="px-3 py-1.5 rounded-full bg-[#41584C]/90 text-[#F5F0E5] text-[10.5px] font-cormorant uppercase tracking-[0.16em] font-medium border border-[#C3A56B]/40 shadow-xs hover:bg-[#2C3E34] transition-all cursor-pointer backdrop-blur-xs flex items-center gap-1.5"
-          title="Preview the Scroll-Driven Cinematic Wedding Invitation"
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#C3A56B] animate-pulse" />
-          <span>Cinematic Preview</span>
-        </button>
-      </aside>
-      {/* 1. Wax Seal Envelope Preloader (Full screen initial experience) */}
-      <WaxSealPreloader onOpenInvitation={handleOpenInvitation} initialOpen={hasOpenedInvitation} />
-
-      {/* 2. Ambient Indian Classical Shehnai / Flute Music Player */}
-      <AudioPlayer autoStart={hasOpenedInvitation} />
-
-      {/* 3. Floating Top Navigation Bar */}
-      <Navbar onOpenRsvp={() => setIsRsvpOpen(true)} onEnterStoryMode={handleEnterStoryMode} />
-
-      {/* 4. Main Royal Wedding Sections */}
-      <main>
-        {/* Sacred Invocation & Couple Hero */}
-        <HeroSection 
-          onOpenRsvp={() => setIsRsvpOpen(true)} 
-          onScrollToItinerary={handleScrollToItinerary}
-          onEnterStoryMode={handleEnterStoryMode}
-        />
-
-        {/* Dynamic Theme-Shifting Itinerary */}
-        <ItinerarySection />
-
-        {/* Resort Venue & Residence Concierge */}
-        <VenueSection />
-
-        {/* Real-time Wall of Blessings */}
-        <WallOfBlessings onOpenBlessingModal={() => setIsRsvpOpen(true)} />
-
-        {/* Family Credits & Quick Contacts */}
-        <RollOfHonor onOpenAdminModal={() => setIsAdminOpen(true)} />
-      </main>
-
-      {/* 5. Mobile-first sticky bottom navigation dock */}
-      <MobileNavigation 
-        onOpenRsvp={() => setIsRsvpOpen(true)} 
-        onEnterStoryMode={handleEnterStoryMode} 
+    <>
+      {/* 1. Wax Seal Envelope Preloader: Full-screen opening ceremony on initial load */}
+      <WaxSealPreloader
+        onOpenInvitation={handleOpenInvitation}
+        initialOpen={hasOpenedInvitation}
       />
 
-      {/* 6. Multi-Step RSVP & Boarding Pass Modal */}
-      <RsvpModal 
-        isOpen={isRsvpOpen} 
-        onClose={() => setIsRsvpOpen(false)} 
-      />
+      {isCinematicMode ? (
+        <>
+          <CinematicInvitation
+            onOpenRsvp={() => setIsRsvpOpen(true)}
+            onSwitchToClassic={() => {
+              setIsCinematicMode(false);
+              if (typeof window !== 'undefined' && window.history) {
+                window.history.pushState({}, '', '?view=classic');
+              }
+            }}
+          />
+          <RsvpModal
+            isOpen={isRsvpOpen}
+            onClose={() => setIsRsvpOpen(false)}
+          />
+        </>
+      ) : (
+        <div className="min-h-screen bg-[#F5F0E5] text-[#343F35] relative font-sans">
+          {/* Ambient Indian Classical Shehnai / Flute Music Player */}
+          <AudioPlayer autoStart={hasOpenedInvitation} />
 
-      {/* 7. Family Host Admin Dashboard Modal */}
-      <AdminDashboardModal 
-        isOpen={isAdminOpen} 
-        onClose={() => setIsAdminOpen(false)} 
-      />
-    </div>
+          {/* Floating Top Navigation Bar (Clean & Uncrowded, Story button removed) */}
+          <Navbar
+            onOpenRsvp={() => setIsRsvpOpen(true)}
+            onEnterStoryMode={handleEnterStoryMode}
+          />
+
+          {/* Main Royal Wedding Sections */}
+          <main>
+            {/* Sacred Invocation & Couple Hero */}
+            <HeroSection 
+              onOpenRsvp={() => setIsRsvpOpen(true)} 
+              onScrollToItinerary={handleScrollToItinerary}
+              onEnterStoryMode={handleEnterStoryMode}
+            />
+
+            {/* Dynamic Theme-Shifting Itinerary */}
+            <ItinerarySection />
+
+            {/* Resort Venue & Residence Concierge */}
+            <VenueSection />
+
+            {/* Real-time Wall of Blessings */}
+            <WallOfBlessings onOpenBlessingModal={() => setIsRsvpOpen(true)} />
+
+            {/* Family Credits & Quick Contacts */}
+            <RollOfHonor onOpenAdminModal={() => setIsAdminOpen(true)} />
+          </main>
+
+          {/* Mobile-first sticky bottom navigation dock */}
+          <MobileNavigation 
+            onOpenRsvp={() => setIsRsvpOpen(true)} 
+            onEnterStoryMode={handleEnterStoryMode} 
+          />
+
+          {/* Multi-Step RSVP & Boarding Pass Modal */}
+          <RsvpModal 
+            isOpen={isRsvpOpen} 
+            onClose={() => setIsRsvpOpen(false)} 
+          />
+
+          {/* Family Host Admin Dashboard Modal */}
+          <AdminDashboardModal 
+            isOpen={isAdminOpen} 
+            onClose={() => setIsAdminOpen(false)} 
+          />
+        </div>
+      )}
+    </>
   );
 }
