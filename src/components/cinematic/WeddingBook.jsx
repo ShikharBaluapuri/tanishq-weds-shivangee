@@ -141,18 +141,18 @@ function Day1Page() {
 
   return (
     <div
-      className="relative w-full h-full bg-[#FAF6F0] rounded-r-2xl overflow-hidden shadow-[0_16px_36px_rgba(20,30,22,0.35)] border-r-2 border-b border-t border-[#C3A56B]/40 flex items-center justify-center select-none"
+      className="relative w-full h-full bg-[#FAF6F0] rounded-r-2xl overflow-hidden shadow-[0_20px_45px_rgba(20,30,22,0.4)] flex items-center justify-center select-none"
       role="region"
       aria-label="Day 1 Itinerary — Jashn, Sunday 14 February 2027"
     >
       {/* Left Binding Spine Depth Shadow */}
-      <div className="absolute top-0 bottom-0 left-0 w-6 bg-gradient-to-r from-black/25 via-black/10 to-transparent pointer-events-none z-10" />
+      <div className="absolute top-0 bottom-0 left-0 w-6 sm:w-8 bg-gradient-to-r from-black/28 via-black/10 to-transparent pointer-events-none z-10" />
 
-      {/* High-Resolution SVG Itinerary Artwork */}
+      {/* Full-Page High-Resolution SVG Itinerary Artwork */}
       <img
         src="/artwork/1.svg"
         alt="Day 1 — Jashn Wedding Itinerary: Ganesh Poojan, Rangrez Haldi Carnival, Sham-e-Sangeet"
-        className="w-full h-full object-contain pointer-events-none select-none"
+        className="w-full h-full object-fill block pointer-events-none select-none"
         loading="eager"
       />
 
@@ -160,7 +160,7 @@ function Day1Page() {
       <button
         type="button"
         onClick={triggerHaldiSplash}
-        className="absolute left-[28%] right-[28%] top-[54.5%] h-[4.5%] rounded-md cursor-pointer z-20 focus:outline-hidden hover:opacity-85 transition-opacity bg-transparent"
+        className="absolute left-[30%] right-[30%] top-[54.5%] h-[4.2%] rounded-md cursor-pointer z-20 focus:outline-hidden hover:opacity-85 transition-opacity bg-transparent"
         title="Trigger Festive Haldi Splash"
         aria-label="Trigger Festive Haldi Splash Confetti"
       />
@@ -192,23 +192,23 @@ function Day1Page() {
 /**
  * Day 2 — The Wedding Page (Monday, 15 February 2027)
  * High-fidelity integration of user-supplied 2.svg artwork
- * Fitted perfectly to book page geometry with left spine shadow.
+ * Fitted edge-to-edge as a true printed book page with left spine depth shadow.
  */
 function Day2Page() {
   return (
     <div
-      className="relative w-full h-full bg-[#FAF6F0] rounded-r-2xl overflow-hidden shadow-[0_16px_36px_rgba(20,30,22,0.35)] border-r-2 border-b border-t border-[#C3A56B]/40 flex items-center justify-center select-none"
+      className="relative w-full h-full bg-[#FAF6F0] rounded-r-2xl overflow-hidden shadow-[0_20px_45px_rgba(20,30,22,0.4)] flex items-center justify-center select-none"
       role="region"
       aria-label="Day 2 Itinerary — The Wedding, Monday 15 February 2027"
     >
       {/* Left Binding Spine Depth Shadow */}
-      <div className="absolute top-0 bottom-0 left-0 w-6 bg-gradient-to-r from-black/25 via-black/10 to-transparent pointer-events-none z-10" />
+      <div className="absolute top-0 bottom-0 left-0 w-6 sm:w-8 bg-gradient-to-r from-black/28 via-black/10 to-transparent pointer-events-none z-10" />
 
-      {/* High-Resolution SVG Itinerary Artwork */}
+      {/* Full-Page High-Resolution SVG Itinerary Artwork */}
       <img
         src="/artwork/2.svg"
         alt="Day 2 — The Royal Wedding: Barat Prasthan, Varmala & Vedic Phere, Sajan Goth Rajbhog Lunch"
-        className="w-full h-full object-contain pointer-events-none select-none"
+        className="w-full h-full object-fill block pointer-events-none select-none"
         loading="eager"
       />
 
@@ -400,7 +400,7 @@ export default function WeddingBook({
 
   return (
     <div
-      className={`relative w-full max-w-[340px] sm:max-w-[420px] md:max-w-[480px] h-[74vh] max-h-[580px] flex items-center justify-center select-none ${className}`}
+      className={`relative h-[78vh] max-h-[640px] min-h-[460px] aspect-[810/1440] max-w-[calc(100vw-36px)] flex items-center justify-center select-none ${className}`}
     >
       {/* Perspective Book Container */}
       <div
