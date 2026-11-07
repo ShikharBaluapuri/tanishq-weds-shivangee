@@ -4,5 +4,8 @@ chrome_temp
 edge_temp
 extracted_assets
 *.pdf
+*.mp4
+*.png
+!public/**
 .env.local
 .env.*.local
