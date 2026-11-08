@@ -7,5 +7,7 @@ extracted_assets
 *.mp4
 *.png
 !public/**
+test_*.html
+scripts/*.txt
 .env.local
 .env.*.local
