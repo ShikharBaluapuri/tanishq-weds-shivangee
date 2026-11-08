@@ -26,7 +26,7 @@ import AudioPlayer, { royalAudioEngine } from '../AudioPlayer';
  * - Scene 5 (0.98 - 1.00): Final Welcome Composition & One-Tap Concierge Dock
  * Fully reversible on scroll up, zero mobile gaps, rock-solid on iPhone Safari & Android Chrome.
  */
-export default function CinematicInvitation({ onSwitchToClassic, onOpenRsvp }) {
+export default function CinematicInvitation({ onSwitchToClassic, onOpenRsvp, isEnvelopeOpened = true }) {
   const masterRunwayRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
 
@@ -36,8 +36,27 @@ export default function CinematicInvitation({ onSwitchToClassic, onOpenRsvp }) {
     window.scrollTo(0, 0);
   }, []);
 
+  // Automatic Couple Names Reveal state (triggers on envelope open or scene readiness)
+  const [isNamesRevealed, setIsNamesRevealed] = useState(isEnvelopeOpened);
+
+  useEffect(() => {
+    if (isEnvelopeOpened) {
+      setIsNamesRevealed(true);
+    }
+  }, [isEnvelopeOpened]);
+
   // Single Master Window Scroll Progress (0.00 to 1.00)
   const { scrollYProgress } = useScroll();
+
+  // If visitor begins scrolling before the automatic reveal finishes, gracefully resolve to fully visible
+  useEffect(() => {
+    const unsub = scrollYProgress.on('change', (latest) => {
+      if (latest > 0.002) {
+        setIsNamesRevealed(true);
+      }
+    });
+    return () => unsub();
+  }, [scrollYProgress]);
 
   // Ambient Music State Hook
   const [isPlayingMusic, setIsPlayingMusic] = useState(() => royalAudioEngine.isPlaying);
@@ -72,49 +91,34 @@ export default function CinematicInvitation({ onSwitchToClassic, onOpenRsvp }) {
   );
 
   // --------------------------------------------------------------------------
-  // SCENE 1: INDEPENDENT SEQUENTIAL NAMES REVEAL (0.00 - 0.28)
+  // SCENE 1: AUTOMATIC SEQUENTIAL NAMES REVEAL & SCROLL TIMELINE (0.00 - 0.28)
+  // Names are revealed automatically upon envelope open (at scroll 0.00).
+  // They remain completely visible and centered until unrolling parchment enters (0.20 - 0.27).
   // --------------------------------------------------------------------------
-  const starOpacity = useTransform(
+  const namesContainerOpacity = useTransform(
     scrollYProgress,
-    [0.01, 0.06, 0.22, 0.27],
-    prefersReducedMotion ? [1, 1, 1, 1] : [0, 1, 1, 0]
+    [0.20, 0.27],
+    prefersReducedMotion ? [1, 0] : [1, 0]
   );
-  const tanishqOpacity = useTransform(
+  const namesContainerY = useTransform(
     scrollYProgress,
-    [0.01, 0.08, 0.22, 0.27],
-    prefersReducedMotion ? [1, 1, 1, 1] : [0, 1, 1, 0]
+    [0.20, 0.27],
+    prefersReducedMotion ? [0, 0] : [0, -22]
   );
-  const tanishqY = useTransform(
-    scrollYProgress,
-    [0.01, 0.08, 0.22, 0.27],
-    prefersReducedMotion ? [0, 0, 0, 0] : [14, 0, 0, -20]
-  );
-
-  const ampersandOpacity = useTransform(
-    scrollYProgress,
-    [0.05, 0.11, 0.22, 0.27],
-    prefersReducedMotion ? [1, 1, 1, 1] : [0, 1, 1, 0]
-  );
-  const ampersandY = useTransform(
-    scrollYProgress,
-    [0.05, 0.11, 0.22, 0.27],
-    prefersReducedMotion ? [0, 0, 0, 0] : [10, 0, 0, -18]
-  );
-
-  const shivangeeOpacity = useTransform(
-    scrollYProgress,
-    [0.09, 0.16, 0.22, 0.27],
-    prefersReducedMotion ? [1, 1, 1, 1] : [0, 1, 1, 0]
-  );
-  const shivangeeY = useTransform(
-    scrollYProgress,
-    [0.09, 0.16, 0.22, 0.27],
-    prefersReducedMotion ? [0, 0, 0, 0] : [14, 0, 0, -20]
-  );
-
   const namesContainerDisplay = useTransform(
     scrollYProgress,
     (v) => (v >= 0.28 ? 'none' : 'flex')
+  );
+
+  // "SCROLL DOWN TO CONTINUE" indicator scroll-fade (fades out as scroll starts)
+  const scrollPromptScrollOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.02, 0.07],
+    [1, 0.5, 0]
+  );
+  const scrollPromptDisplay = useTransform(
+    scrollYProgress,
+    (v) => (v >= 0.08 ? 'none' : 'flex')
   );
 
   // --------------------------------------------------------------------------
@@ -323,23 +327,67 @@ export default function CinematicInvitation({ onSwitchToClassic, onOpenRsvp }) {
               Positioned in open expanse framing the seated couple below
               ------------------------------------------------------------------- */}
           <motion.div
-            style={{ display: namesContainerDisplay }}
+            style={{
+              opacity: namesContainerOpacity,
+              y: namesContainerY,
+              display: namesContainerDisplay
+            }}
             className="absolute inset-0 z-20 flex flex-col items-center justify-between pt-4 pb-6 pointer-events-none"
           >
             {/* Top spacing clearing top bar and lanterns */}
             <div className="w-full h-[14vh] sm:h-[18vh] shrink-0 pointer-events-none" />
 
-            {/* Centered Names Calligraphy */}
+            {/* Centered Names Calligraphy & Bespoke Scroll Down Indicator */}
             <div className="w-full max-w-[280px] sm:max-w-4xl mx-auto flex flex-col items-center justify-center pointer-events-none z-20 transform -translate-x-3 sm:translate-x-0">
               <CoupleNamesReveal
-                starOpacity={starOpacity}
-                tanishqOpacity={tanishqOpacity}
-                tanishqY={tanishqY}
-                ampersandOpacity={ampersandOpacity}
-                ampersandY={ampersandY}
-                shivangeeOpacity={shivangeeOpacity}
-                shivangeeY={shivangeeY}
+                isRevealed={isNamesRevealed}
+                prefersReducedMotion={prefersReducedMotion}
               />
+
+              {/* Refined Bespoke "SCROLL DOWN TO CONTINUE" Indicator */}
+              <motion.div
+                style={{
+                  opacity: scrollPromptScrollOpacity,
+                  display: scrollPromptDisplay
+                }}
+                initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
+                animate={
+                  isNamesRevealed || prefersReducedMotion
+                    ? { opacity: 1, y: 0 }
+                    : { opacity: 0, y: 6 }
+                }
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { duration: 0.85, delay: 1.6, ease: [0.16, 1, 0.3, 1] }
+                }
+                className="flex flex-col items-center justify-center gap-1.5 mt-3 sm:mt-5 select-none pointer-events-none"
+              >
+                <span className="font-cormorant text-[10px] sm:text-[11.5px] uppercase tracking-[0.24em] font-semibold text-[#8C734B] drop-shadow-[0_1px_4px_rgba(253,251,247,0.9)]">
+                  SCROLL DOWN TO CONTINUE
+                </span>
+                <motion.svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  className="text-[#8C734B] drop-shadow-xs"
+                  animate={prefersReducedMotion ? {} : { y: [0, 3, 0] }}
+                  transition={
+                    prefersReducedMotion
+                      ? {}
+                      : { duration: 2.2, repeat: Infinity, ease: 'easeInOut' }
+                  }
+                >
+                  <path
+                    d="M2.5 5L7 9.5L11.5 5"
+                    stroke="currentColor"
+                    strokeWidth="1.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </motion.svg>
+              </motion.div>
             </div>
 
             {/* Lower Spacing framing couple */}

@@ -20,17 +20,16 @@ import { motion } from 'framer-motion';
  * - True font dimensions preserved (zero scale, zero text distortion)
  */
 export default function CoupleNamesReveal({
-  starOpacity = 1,
-  tanishqOpacity = 1,
-  tanishqY = 0,
-  ampersandOpacity = 1,
-  ampersandY = 0,
-  shivangeeOpacity = 1,
-  shivangeeY = 0,
+  isRevealed = true,
+  prefersReducedMotion = false,
   containerOpacity = 1,
   containerY = 0,
   className = ''
 }) {
+  const transitionBase = prefersReducedMotion
+    ? { duration: 0, delay: 0 }
+    : { ease: [0.16, 1, 0.3, 1] };
+
   return (
     <motion.div
       style={{ opacity: containerOpacity, y: containerY }}
@@ -48,7 +47,13 @@ export default function CoupleNamesReveal({
 
       {/* 1. Delicate Antique Gold Star/Diamond Ornament */}
       <motion.div
-        style={{ opacity: starOpacity }}
+        initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+        animate={isRevealed || prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+        transition={{
+          ...transitionBase,
+          duration: prefersReducedMotion ? 0 : 0.6,
+          delay: prefersReducedMotion ? 0 : 0.15
+        }}
         className="flex items-center justify-center gap-3 sm:gap-4 mb-2 sm:mb-3 select-none"
       >
         <div className="w-10 sm:w-20 h-[0.75px] bg-gradient-to-r from-transparent via-[#C3A56B]/70 to-[#C3A56B]" />
@@ -69,7 +74,14 @@ export default function CoupleNamesReveal({
       >
         {/* Line 1: Tanishq Baluapuri (Reveals First) */}
         <motion.span
-          style={{ opacity: tanishqOpacity, y: tanishqY }}
+          initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+          animate={isRevealed || prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+          transition={{
+            ...transitionBase,
+            duration: prefersReducedMotion ? 0 : 0.8,
+            delay: prefersReducedMotion ? 0 : 0.3,
+            ease: [0.16, 1, 0.3, 1]
+          }}
           className="text-[#343F35] whitespace-nowrap inline-block"
         >
           Tanishq Baluapuri
@@ -77,9 +89,15 @@ export default function CoupleNamesReveal({
 
         {/* Line 2: Ampersand in Antique Gold (Reveals Second) */}
         <motion.span
+          initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+          animate={isRevealed || prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+          transition={{
+            ...transitionBase,
+            duration: prefersReducedMotion ? 0 : 0.65,
+            delay: prefersReducedMotion ? 0 : 0.7,
+            ease: [0.16, 1, 0.3, 1]
+          }}
           style={{
-            opacity: ampersandOpacity,
-            y: ampersandY,
             fontFamily: "'Tangerine', cursive"
           }}
           className="text-[#C3A56B] font-bold text-[0.88em] my-[-0.14em] inline-block select-none"
@@ -89,7 +107,14 @@ export default function CoupleNamesReveal({
 
         {/* Line 3: Shivangee Kushwah (Reveals Third) */}
         <motion.span
-          style={{ opacity: shivangeeOpacity, y: shivangeeY }}
+          initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+          animate={isRevealed || prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+          transition={{
+            ...transitionBase,
+            duration: prefersReducedMotion ? 0 : 0.8,
+            delay: prefersReducedMotion ? 0 : 1.1,
+            ease: [0.16, 1, 0.3, 1]
+          }}
           className="text-[#343F35] whitespace-nowrap inline-block"
         >
           Shivangee Kushwah

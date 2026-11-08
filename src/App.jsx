@@ -79,10 +79,53 @@ export default function App() {
     }
   };
 
+  const handleSwitchToClassic = () => {
+    if (typeof window !== 'undefined') {
+      if ('scrollRestoration' in window.history) {
+        window.history.scrollRestoration = 'manual';
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      if (window.history) {
+        window.history.pushState({}, '', '?view=classic');
+      }
+    }
+    setIsCinematicMode(false);
+  };
+
+  // Deterministically anchor Classic View to the very top upon entry
+  useEffect(() => {
+    if (!isCinematicMode && typeof window !== 'undefined') {
+      if ('scrollRestoration' in window.history) {
+        window.history.scrollRestoration = 'manual';
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+
+      const rAF1 = requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+        const rAF2 = requestAnimationFrame(() => {
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+          document.documentElement.scrollTop = 0;
+          document.body.scrollTop = 0;
+        });
+        return () => cancelAnimationFrame(rAF2);
+      });
+      return () => cancelAnimationFrame(rAF1);
+    }
+  }, [isCinematicMode]);
+
   const handleEnterStoryMode = () => {
     setIsCinematicMode(true);
-    if (typeof window !== 'undefined' && window.history) {
-      window.history.pushState({}, '', '?mode=cinematic');
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      if (window.history) {
+        window.history.pushState({}, '', '?mode=cinematic');
+      }
     }
   };
 
@@ -97,13 +140,9 @@ export default function App() {
       {isCinematicMode ? (
         <>
           <CinematicInvitation
+            isEnvelopeOpened={hasOpenedInvitation}
             onOpenRsvp={() => setIsRsvpOpen(true)}
-            onSwitchToClassic={() => {
-              setIsCinematicMode(false);
-              if (typeof window !== 'undefined' && window.history) {
-                window.history.pushState({}, '', '?view=classic');
-              }
-            }}
+            onSwitchToClassic={handleSwitchToClassic}
           />
           <RsvpModal
             isOpen={isRsvpOpen}

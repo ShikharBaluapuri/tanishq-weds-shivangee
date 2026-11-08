@@ -135,12 +135,12 @@ export default function ItinerarySection() {
       title: 'Sajan Goth – The Rajbhog Lunch',
       hindiTagline: 'पारंपरिक स्नेह भोज',
       subtitle: 'A celebratory sit-down traditional banquet post Varmala & Phere to cherish family togetherness.',
-      time: 'Post Varmala & Phere',
+      time: '12:00 PM Onwards',
       venue: 'The Hut – Garden Estate',
       attire: 'Traditional Elegance',
       BadgeIcon: SacredLotus,
-      calStart: '20270215T073000Z',
-      calEnd: '20270215T110000Z',
+      calStart: '20270215T063000Z',
+      calEnd: '20270215T100000Z',
     }
   ];
 

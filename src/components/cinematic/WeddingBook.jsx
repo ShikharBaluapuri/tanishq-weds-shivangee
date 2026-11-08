@@ -222,7 +222,7 @@ function Day2Page() {
         </article>
         <article>
           <h3>Sajan Goth – The Rajbhog Lunch</h3>
-          <p>6:00 PM Onwards • The Hut – Garden Estate</p>
+          <p>12:00 PM Onwards • The Hut – Garden Estate</p>
           <p>A celebratory sit-down traditional banquet post Varmala &amp; Phere to cherish family togetherness.</p>
         </article>
         <p>Vibe: Festive Grace &amp; Evening Shimmer</p>
