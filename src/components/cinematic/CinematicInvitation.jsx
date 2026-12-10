@@ -364,7 +364,7 @@ export default function CinematicInvitation({ onSwitchToClassic, onOpenRsvp, isE
                 className="flex flex-col items-center justify-center gap-1.5 mt-3 sm:mt-5 select-none pointer-events-none"
               >
                 <span className="font-cormorant text-[10px] sm:text-[11.5px] uppercase tracking-[0.24em] font-semibold text-[#8C734B] drop-shadow-[0_1px_4px_rgba(253,251,247,0.9)]">
-                  SCROLL DOWN TO CONTINUE
+                  SWIPE UP TO CONTINUE
                 </span>
                 <motion.svg
                   width="14"
